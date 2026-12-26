@@ -1,0 +1,9 @@
+{
+  "name": "santa-trio-pmx",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Procedural atlas tools for three Santa PMX characters",
+  "dependencies": {
+    "pngjs": "7.0.0"
+  }
+}

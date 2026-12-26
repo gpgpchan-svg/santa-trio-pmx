@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.so
+node_modules/
+.venv/
+.DS_Store
+Thumbs.db
+.env*
+/rebuilt-models/
+/source/santa-restored/output/
+/source/santa-restored/qa/
+/source/santa-restored/work/*/*
+!/source/santa-restored/work/*/chart.npz
+!/source/santa-restored/work/*/Fringe.png

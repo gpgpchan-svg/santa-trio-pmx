@@ -1,0 +1,303 @@
+"""Reader and structural checks for the Santa Trio PMX 2.0 export profile."""
+
+import math
+import re
+import struct
+from collections import Counter
+from dataclasses import dataclass
+
+MODELS = {"GPT": "Gipi", "Gem": "Gemini", "Clo": "Claude"}
+ALIAS = "BarSpeechA"
+TOUCH_MASK = 1 << 14
+# Rows 2-4 of the first eight front columns share centres. Choose staggered
+# columns within each sector so that the three selectable centres are distinct.
+SECTORS = [(1, 0, 2), (4, 3, 5), (7, 6, 8), (9, 9, 9)]
+SKIRT = {
+    f"Skirt_{29-col if mirror else col:02}_{row+2}":
+    f"Skirt_{3-sector if mirror else 4+sector}_{row}"
+    for mirror in (False, True)
+    for sector, columns in enumerate(SECTORS)
+    for row, col in enumerate(columns)
+}
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def region(name):
+    if name in SKIRT.values():
+        return "skirt"
+    if re.fullmatch(r"[左右]横?髪[1-3]", name):
+        return "hair"
+    if name in ("左胸", "右胸"):
+        return "chest"
+    return None
+
+
+class Reader:
+    def __init__(self, data):
+        self.data = data
+        self.pos = 0
+
+    def take(self, size):
+        start = self.pos
+        self.pos += size
+        check(size >= 0 and self.pos <= len(self.data), f"Truncated data at {start}")
+        return start
+
+    def read(self, fmt):
+        fmt = "<" + fmt
+        return struct.unpack_from(fmt, self.data, self.take(struct.calcsize(fmt)))
+
+    def count(self, limit=1000000):
+        value, = self.read("i")
+        check(0 <= value <= limit, f"Invalid count {value} at {self.pos - 4}")
+        return value
+
+    def text(self):
+        start = self.take(self.count())
+        return self.data[start:self.pos].decode("utf-8")
+
+    def floats(self, count):
+        values = self.read(f"{count}f")
+        check(all(map(math.isfinite, values)), f"Nonfinite number near {self.pos}")
+        return values
+
+
+@dataclass
+class Body:
+    start: int
+    fields: int
+    name: str
+    english: str
+    bone: int
+    group: int
+    mask: int
+    mode: int
+    center: tuple
+    radius: float
+    mass: float
+
+
+def read_body(r, bone_count):
+    start = r.pos
+    name, english = r.text(), r.text()
+    fields = r.pos
+    bone, group, mask, shape = r.read("iBHB")
+    check(0 <= bone < bone_count and 0 <= group < 16 and shape == 0,
+          f"Invalid binding or shape for {name}")
+    radius = r.floats(3)[0]
+    center = r.floats(3)
+    r.floats(3)
+    mass = r.floats(5)[0]
+    mode, = r.read("B")
+    check(mode in (0, 1, 2) and radius > 0 and (mass > 0 or mode == 0),
+          f"Invalid physics parameters for {name}")
+    return Body(start, fields, name, english, bone, group, mask, mode, center, radius, mass)
+
+
+def vertices(r):
+    count = r.count(120000)
+    check(count > 0, "Missing vertices")
+    influence = Counter()
+    max_error = 0.0
+    for i in range(count):
+        v = r.floats(8)
+        check(sum(x*x for x in v[3:6]) > 1e-12, f"Zero normal on vertex {i}")
+        kind, = r.read("B")
+        if kind == 0:
+            bones, weights = r.read("i"), (1.0,)
+        elif kind == 1:
+            bones = r.read("2i")
+            a, = r.floats(1)
+            weights = (a, 1-a)
+        elif kind == 2:
+            bones, weights = r.read("4i"), r.floats(4)
+        else:
+            raise ValueError(f"Unexpected vertex weight type {kind} on vertex {i}")
+        max_error = max(max_error, abs(sum(weights) - 1))
+        for index, weight in zip(bones, weights):
+            check(0 <= weight <= 1, f"Weight outside [0,1] at vertex {i}")
+            if index == -1 and weight == 0:
+                continue
+            influence[index] += int(weight > 1e-6)
+        r.floats(1)
+    check(max_error <= 1e-5, f"Weight normalization error {max_error}")
+    return count, influence, max_error
+
+
+def materials(r, textures, index_count):
+    material_count = r.count(500)
+    faces = 0
+    for _ in range(material_count):
+        name = r.text()
+        r.text()
+        r.floats(11)
+        r.take(1)
+        r.floats(5)
+        tex, sphere, sphere_mode, shared = r.read("iiBB")
+        check(-1 <= tex < len(textures) and -1 <= sphere < len(textures),
+              f"Bad texture index in {name}")
+        check(sphere_mode <= 3 and shared in (0, 1), f"Invalid material {name}")
+        toon, = r.read("B" if shared else "i")
+        check((0 <= toon < 10) if shared else (-1 <= toon < len(textures)),
+              f"Bad toon index in {name}")
+        r.text()
+        n = r.count()
+        check(n % 3 == 0, f"Invalid triangle count in {name}")
+        faces += n
+    check(faces == index_count, "Material ranges do not cover the index buffer")
+    return material_count
+
+
+def read_bones(r):
+    n = r.count(5000)
+    names, parents = [], []
+    for _ in range(n):
+        names.append(r.text())
+        r.text()
+        r.floats(3)
+        parent, _, flags = r.read("iiH")
+        check(-1 <= parent < n, "Invalid bone parent")
+        parents.append(parent)
+        if flags & 1:
+            check(-1 <= r.read("i")[0] < n, "Invalid tail bone")
+        else:
+            r.floats(3)
+        if flags & 0x300:
+            check(0 <= r.read("i")[0] < n, "Invalid append transform source")
+            r.floats(1)
+        if flags & 0x400:
+            r.floats(3)
+        if flags & 0x800:
+            r.floats(6)
+        if flags & 0x2000:
+            r.take(4)
+        if flags & 0x20:
+            check(0 <= r.read("i")[0] < n, "Invalid IK target")
+            r.count()
+            r.floats(1)
+            for _ in range(r.count(n)):
+                index, limited = r.read("iB")
+                check(0 <= index < n and limited in (0, 1), "Invalid IK link")
+                if limited:
+                    r.floats(6)
+    check(len(set(names)) == n, "Repeated bone name")
+    for i in range(n):
+        seen = set()
+        while i != -1:
+            check(i not in seen, "Bone parent cycle")
+            seen.add(i)
+            i = parents[i]
+    return names
+
+
+def read_morphs(r, vertex_count, material_count):
+    names, groups = [], {}
+    for _ in range(r.count(500)):
+        name, english = r.text(), r.text()
+        panel, kind = r.read("BB")
+        n = r.count()
+        check(n and panel <= 4 and name not in names, f"Invalid or repeated morph {name}")
+        names.append(name)
+        if kind == 0:
+            check(name == english == ALIAS and panel == 3 and n == 1, "Unexpected group")
+            groups[name] = r.read("if")
+        elif kind == 1:
+            active = False
+            for _ in range(n):
+                check(r.count() < vertex_count, f"Invalid vertex in {name}")
+                active |= any(r.floats(3))
+            check(active, f"Empty vertex displacement in {name}")
+        elif kind == 8:
+            for _ in range(n):
+                material, op = r.read("iB")
+                check(-1 <= material < material_count and op <= 1, f"Bad material in {name}")
+                r.floats(28)
+        else:
+            raise ValueError(f"Unexpected morph kind {kind} in {name}")
+    check({"まばたき", "笑い", *"あいうえお"} <= set(names), "Missing facial morph")
+    if groups:
+        check(groups[ALIAS] == (names.index("あ"), 1.0), "Incorrect speech target")
+    return names
+
+
+class Model:
+    def __init__(self, data):
+        r = Reader(data)
+        check(r.read("4sf9B") == (b"PMX ", 2.0, 8, 1, 0, 4, 4, 4, 4, 4, 4),
+              "Expected PMX 2.0 UTF-8 with four-byte indices and no extra UVs")
+        self.names = [r.text(), r.text()]
+        self.end_names = r.pos
+        r.text()
+        r.text()
+        self.vertices, self.weights, self.max_error = vertices(r)
+        count = r.count()
+        check(count and count % 3 == 0, "Invalid triangle buffer length")
+        self.triangles = count // 3
+        offset = r.take(4*count)
+        for a, b, c in struct.iter_unpack("<3I", memoryview(data)[offset:r.pos]):
+            check(max(a, b, c) < self.vertices and a != b and b != c and c != a,
+                  "Invalid or repeated triangle index")
+        self.textures = [r.text() for _ in range(r.count(256))]
+        check(len(self.textures) == len(set(self.textures)), "Repeated texture")
+        for name in self.textures:
+            check(re.fullmatch(r"[A-Za-z0-9_-]+\.png", name), "Invalid texture path")
+        self.materials = materials(r, self.textures, count)
+        self.bones = read_bones(r)
+        check(all(0 <= i < len(self.bones) for i in self.weights), "Invalid skin bone")
+        self.morph_offset = r.pos
+        self.morphs = read_morphs(r, self.vertices, self.materials)
+        self.end_morphs = r.pos
+        for _ in range(r.count(256)):
+            r.text()
+            r.text()
+            r.take(1)
+            for _ in range(r.count()):
+                kind, index = r.read("Bi")
+                check(kind in (0, 1) and 0 <= index < len(self.morphs if kind else self.bones),
+                      "Invalid display entry")
+        self.bodies = [read_body(r, len(self.bones)) for _ in range(r.count(2000))]
+        check(len({b.name for b in self.bodies}) == len(self.bodies), "Repeated rigid body")
+        self.joints = r.count(2000)
+        linked = set()
+        for _ in range(self.joints):
+            r.text()
+            r.text()
+            kind, a, b = r.read("Bii")
+            check(kind == 0 and 0 <= a < len(self.bodies) and 0 <= b < len(self.bodies)
+                  and a != b, "Invalid joint binding")
+            linked.update((a, b))
+            r.floats(24)
+        check(all(i in linked for i, body in enumerate(self.bodies) if body.mode),
+              "Dynamic body with no joint")
+        check(r.pos == len(data), "Unexpected trailing PMX content")
+
+    def check_release(self, actor):
+        check(self.names == ["Singularity " + actor]*2, "Unexpected PMX model name")
+        check(len(self.morphs) == 16 and self.morphs[-1] == ALIAS, "Missing speech alias")
+        check(len(self.bones) == 218 and len(self.bodies) == 149 and self.joints == 132,
+              "Unexpected rig counts")
+        check(sum(b.name.startswith("Skirt_") for b in self.bodies) == 120,
+              "Unexpected skirt body count")
+        touched, centers = Counter(), set()
+        originals = {v: k for k, v in SKIRT.items()}
+        for b in self.bodies:
+            area = region(b.name)
+            check(b.group != 14, "Touch group is occupied")
+            if not area:
+                check(b.mode != 1, "Unexpected grab target")
+                continue
+            check(b.mode == 1 and b.mask and b.name == b.english,
+                  f"Inactive touch target {b.name}")
+            check(self.bones[b.bone] == originals.get(b.name, b.name) and self.weights[b.bone],
+                  f"Missing skin binding for {b.name}")
+            if area == "chest":
+                check(b.mask == TOUCH_MASK, "Invalid chest collision mask")
+            if area == "skirt":
+                centers.add(b.center)
+            touched[area] += 1
+        check(touched == {"hair": 10, "chest": 2, "skirt": 24} and len(centers) == 24,
+              "Invalid touch target layout")

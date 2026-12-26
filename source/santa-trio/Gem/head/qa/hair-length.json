@@ -1,0 +1,53 @@
+{
+  "source_sha": "fe7b01f00252e6261138d5d1e67d08b50a9e4d36e47dc70b310210728cd0a366",
+  "scale_mm": 389.15087524160816,
+  "hatted_head_mm": 292.24318658280924,
+  "chin": 0.24853515625,
+  "iris_proxy_z": 0.473876953125,
+  "initial_reference_mm": 145.54148122542455,
+  "requested_delta_mm": 50,
+  "target_mm": 195.54148122542455,
+  "ponytail_islands": [
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    31,
+    32,
+    58,
+    59,
+    60,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67
+  ],
+  "values": {
+    "image_left": {
+      "raw_mm": 184.4096257040116,
+      "adjust_mm": 11.131855521412945,
+      "final_mm": 195.54148122542452,
+      "delta_from_reference_mm": 49.99999999999997
+    },
+    "image_right": {
+      "raw_mm": 184.40963659294547,
+      "adjust_mm": 11.131844632479073,
+      "final_mm": 195.54148122542452,
+      "delta_from_reference_mm": 49.99999999999997
+    }
+  },
+  "fixed_max_error_mm": 0.0,
+  "unmodified_vertices": 16580,
+  "changed_vertices": 4975,
+  "edge_ratio": [
+    1.0,
+    1.0781032049760848
+  ],
+  "note": "Initial length is estimated by calibrated eye spacing on first 2D concept. Heights in 3D are relative to the paired iris components and uniform hatted head scale."
+}
