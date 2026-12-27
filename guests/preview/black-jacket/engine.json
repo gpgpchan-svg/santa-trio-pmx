@@ -1,0 +1,41 @@
+{
+  "entry": "/guest-black-jacket/body.pmx",
+  "loader": "Babylon-MMD RegisterPmxLoader",
+  "builder": "PetMaterialBuilder",
+  "engine": "9.18.0",
+  "sharedSkeleton": [
+    true,
+    true
+  ],
+  "skeletons": [
+    73
+  ],
+  "meshes": 3,
+  "vertices": [
+    0,
+    3068,
+    4877
+  ],
+  "triangles": [
+    0,
+    3425,
+    5345
+  ],
+  "textures": [
+    {
+      "ready": true,
+      "size": {
+        "width": 16,
+        "height": 16
+      }
+    },
+    {
+      "ready": true,
+      "size": {
+        "width": 1024,
+        "height": 1024
+      }
+    }
+  ],
+  "scope": "static rest poses, local WebGL"
+}

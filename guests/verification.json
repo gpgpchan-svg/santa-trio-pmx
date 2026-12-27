@@ -1,0 +1,922 @@
+{
+  "mannequin": {
+    "vertices": 7882,
+    "triangles": 8915,
+    "pmxBytes": 395130,
+    "bones": 73,
+    "bonesIdentical": true,
+    "boneSHA256": "f6f8f6d82e789c10ed937ec82a44f4c186c8c8bc028fe11cf313a200c3c7f51e",
+    "weightMaxSumError": 4.470348358154297e-08,
+    "positiveBones": 64,
+    "weightTypes": {
+      "0": 4554,
+      "1": 1935,
+      "2": 1393
+    },
+    "unweighted": 0,
+    "armDegrees": 4.1808,
+    "elbowWristBefore": [
+      0.23291790686925415,
+      0.5399843937496623
+    ],
+    "elbowWristAfter": [
+      0.04007411836741046,
+      0.12161257452677902
+    ],
+    "neckTipLift": 0.69,
+    "neckTipForward": 0.26,
+    "neckTipVertices": 38,
+    "materials": [
+      [
+        "Head",
+        0,
+        1,
+        3526
+      ],
+      [
+        "Body",
+        0,
+        1,
+        5389
+      ]
+    ],
+    "height": 22.210105895996094,
+    "inputFaces": [
+      3526,
+      5389
+    ],
+    "inputVertices": [
+      1784,
+      2714
+    ],
+    "rawGLBsha256": [
+      "d04e9a5c32a076389c9850b2335c6dd9c8b2efec1caa27ed4a2fcbcd514bb4e1",
+      "0b52d5b324ad8cdb4cda3d50c1dbc2ff319903e49704124cd4ab94e912b689e1"
+    ],
+    "neckCenter": [
+      -0.056067017426462806,
+      18.931800391389434,
+      0.5045993783469304
+    ],
+    "headTranslation": [
+      -0.056067017426462806,
+      18.610000000000003,
+      0.30459937834693035
+    ],
+    "headHeight": 3.6001058959960908,
+    "bodyHeight": 19.1,
+    "uvCoverageEstimate": 0.7590693831443787,
+    "uvCharts": 413,
+    "uvSeamCopies": 3384,
+    "skippedUV": 0,
+    "bounds": [
+      [
+        [
+          120,
+          30,
+          537,
+          561
+        ],
+        [
+          95,
+          44,
+          577,
+          562
+        ],
+        [
+          119,
+          33,
+          536,
+          557
+        ],
+        [
+          58,
+          38,
+          528,
+          557
+        ]
+      ],
+      [
+        [
+          79,
+          57,
+          550,
+          579
+        ],
+        [
+          254,
+          57,
+          357,
+          579
+        ],
+        [
+          77,
+          49,
+          552,
+          579
+        ],
+        [
+          268,
+          51,
+          378,
+          579
+        ]
+      ]
+    ],
+    "textureBytes": 502930,
+    "totalBytes": 898060,
+    "textureSize": [
+      1024,
+      1024
+    ],
+    "zeroAreaTriangles": 0,
+    "name": "샘 올트먼",
+    "headSimilarityError": 9.528585487220133e-07,
+    "neckCentralMinOpaquePixels": {
+      "head": 143,
+      "quarter": 155,
+      "side": 124
+    },
+    "GLBbytes": 811140,
+    "hashPMX": "795627d70394844084ceff826e6f3097cf2769ace8ea191c2af3b31fda8848a9",
+    "hashPNG": "e8b8512b8d30d1218ccf1a58b5ffe3e99a5c3386f9d9f76f42e21884b53319bd",
+    "hashGLB": "eb014ba4bb89f93321eae21d174012de3cc29c178637169192a188b345cd311c",
+    "engine": {
+      "entry": "/guest-mannequin/body.pmx",
+      "loader": "Babylon-MMD RegisterPmxLoader",
+      "builder": "PetMaterialBuilder",
+      "engine": "9.18.0",
+      "sharedSkeleton": [
+        true,
+        true
+      ],
+      "skeletons": [
+        73
+      ],
+      "meshes": 3,
+      "vertices": [
+        0,
+        3373,
+        4509
+      ],
+      "triangles": [
+        0,
+        3526,
+        5389
+      ],
+      "textures": [
+        {
+          "ready": true,
+          "size": {
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "ready": true,
+          "size": {
+            "width": 1024,
+            "height": 1024
+          }
+        }
+      ],
+      "scope": "static rest poses, local WebGL"
+    }
+  },
+  "gold-sweep": {
+    "vertices": 7631,
+    "triangles": 8673,
+    "pmxBytes": 385062,
+    "bones": 73,
+    "bonesIdentical": true,
+    "boneSHA256": "f6f8f6d82e789c10ed937ec82a44f4c186c8c8bc028fe11cf313a200c3c7f51e",
+    "weightMaxSumError": 4.1443854570388794e-08,
+    "positiveBones": 65,
+    "weightTypes": {
+      "0": 4251,
+      "1": 1940,
+      "2": 1440
+    },
+    "unweighted": 0,
+    "armDegrees": 6.8535,
+    "elbowWristBefore": [
+      0.39948318131933513,
+      0.9187792832810201
+    ],
+    "elbowWristAfter": [
+      0.1321506937098339,
+      0.1289178106815833
+    ],
+    "neckTipLift": 0.3,
+    "neckTipForward": 0.18,
+    "neckTipVertices": 37,
+    "materials": [
+      [
+        "Head",
+        0,
+        1,
+        3242
+      ],
+      [
+        "Body",
+        0,
+        1,
+        5431
+      ]
+    ],
+    "height": 22.20400047302246,
+    "inputFaces": [
+      3242,
+      5431
+    ],
+    "inputVertices": [
+      1700,
+      2725
+    ],
+    "rawGLBsha256": [
+      "5e778656c13b6c0c33a3d2454d9f71faaff8146f4002d90ba15d715731470660",
+      "646bf5712a8c4def647c0d91ba115458d884dbef061daa3eb0d16bc14d0e356f"
+    ],
+    "neckCenter": [
+      -4.812229402739732e-07,
+      18.987866927592954,
+      0.4485328510549437
+    ],
+    "headTranslation": [
+      -4.812229402739732e-07,
+      18.610000000000003,
+      0.19853285105494373
+    ],
+    "headHeight": 3.594000473022458,
+    "bodyHeight": 19.1,
+    "uvCoverageEstimate": 0.741595983505249,
+    "uvCharts": 396,
+    "uvSeamCopies": 3206,
+    "skippedUV": 0,
+    "bounds": [
+      [
+        [
+          107,
+          37,
+          537,
+          552
+        ],
+        [
+          84,
+          39,
+          568,
+          555
+        ],
+        [
+          96,
+          25,
+          536,
+          516
+        ],
+        [
+          66,
+          30,
+          524,
+          521
+        ]
+      ],
+      [
+        [
+          80,
+          44,
+          552,
+          570
+        ],
+        [
+          244,
+          45,
+          362,
+          570
+        ],
+        [
+          79,
+          36,
+          552,
+          572
+        ],
+        [
+          249,
+          36,
+          372,
+          571
+        ]
+      ]
+    ],
+    "textureBytes": 485026,
+    "totalBytes": 870088,
+    "textureSize": [
+      1024,
+      1024
+    ],
+    "zeroAreaTriangles": 0,
+    "name": "도널드 트럼프",
+    "headSimilarityError": 9.546838419264259e-07,
+    "neckCentralMinOpaquePixels": {
+      "head": 148,
+      "quarter": 159,
+      "side": 149
+    },
+    "GLBbytes": 783792,
+    "hashPMX": "e7364b27e34b6653872db1b178116ebe98b429b04cbbbe3ecd720578a90f8ea1",
+    "hashPNG": "a08280d9e08a73cc3a6925a85d04bcf87be79669c300b8db13f0ba244a046418",
+    "hashGLB": "1c3fc794f1b36277af7294c947a9287a5f4a3db31a5fcee857a59afa8d9d7d72",
+    "engine": {
+      "entry": "/guest-gold-sweep/body.pmx",
+      "loader": "Babylon-MMD RegisterPmxLoader",
+      "builder": "PetMaterialBuilder",
+      "engine": "9.18.0",
+      "sharedSkeleton": [
+        true,
+        true
+      ],
+      "skeletons": [
+        73
+      ],
+      "meshes": 3,
+      "vertices": [
+        0,
+        3029,
+        4602
+      ],
+      "triangles": [
+        0,
+        3242,
+        5431
+      ],
+      "textures": [
+        {
+          "ready": true,
+          "size": {
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "ready": true,
+          "size": {
+            "width": 1024,
+            "height": 1024
+          }
+        }
+      ],
+      "scope": "static rest poses, local WebGL"
+    }
+  },
+  "silver-suit": {
+    "vertices": 7363,
+    "triangles": 8932,
+    "pmxBytes": 382062,
+    "bones": 73,
+    "bonesIdentical": true,
+    "boneSHA256": "f6f8f6d82e789c10ed937ec82a44f4c186c8c8bc028fe11cf313a200c3c7f51e",
+    "weightMaxSumError": 4.284083843231201e-08,
+    "positiveBones": 65,
+    "weightTypes": {
+      "0": 3625,
+      "1": 2024,
+      "2": 1714
+    },
+    "unweighted": 0,
+    "armDegrees": -4.6049,
+    "elbowWristBefore": [
+      0.3856959710592683,
+      0.4628473978429934
+    ],
+    "elbowWristAfter": [
+      0.29336324036543104,
+      0.07759013975027997
+    ],
+    "neckTipLift": 0.34,
+    "neckTipForward": 0.18,
+    "neckTipVertices": 38,
+    "materials": [
+      [
+        "Head",
+        0,
+        1,
+        3615
+      ],
+      [
+        "Body",
+        0,
+        1,
+        5317
+      ]
+    ],
+    "height": 22.20400047302246,
+    "inputFaces": [
+      3615,
+      5317
+    ],
+    "inputVertices": [
+      1816,
+      2707
+    ],
+    "rawGLBsha256": [
+      "45056c533ec04d8ae8a3caea36f2401279a90099558899e09ed6aff0bf5f7699",
+      "dc01aae2cf4231736cb92534c0b598d9f35d18aed086c03135b1c304272229b3"
+    ],
+    "neckCenter": [
+      -4.990460120701812e-07,
+      18.913111545988258,
+      0.5232882326596404
+    ],
+    "headTranslation": [
+      -4.990460120701812e-07,
+      18.610000000000003,
+      0.2832882326596404
+    ],
+    "headHeight": 3.594000473022458,
+    "bodyHeight": 19.1,
+    "uvCoverageEstimate": 0.7649155259132385,
+    "uvCharts": 327,
+    "uvSeamCopies": 2840,
+    "skippedUV": 0,
+    "bounds": [
+      [
+        [
+          104,
+          28,
+          523,
+          539
+        ],
+        [
+          97,
+          34,
+          553,
+          544
+        ],
+        [
+          112,
+          43,
+          522,
+          528
+        ],
+        [
+          71,
+          38,
+          535,
+          540
+        ]
+      ],
+      [
+        [
+          72,
+          53,
+          564,
+          574
+        ],
+        [
+          251,
+          53,
+          362,
+          574
+        ],
+        [
+          71,
+          43,
+          566,
+          573
+        ],
+        [
+          251,
+          43,
+          370,
+          574
+        ]
+      ]
+    ],
+    "textureBytes": 479004,
+    "totalBytes": 861066,
+    "textureSize": [
+      1024,
+      1024
+    ],
+    "zeroAreaTriangles": 0,
+    "name": "빌 클린턴",
+    "headSimilarityError": 9.545281343473366e-07,
+    "neckCentralMinOpaquePixels": {
+      "head": 142,
+      "quarter": 161,
+      "side": 143
+    },
+    "GLBbytes": 770748,
+    "hashPMX": "7559a51de56243749db284cb40e43a29ee605881feb546a5065cb49f1bb1bcc1",
+    "hashPNG": "72b661c6e43285ebedad80cd00efb9b91281007b6a1370adbe0e61840759f6bf",
+    "hashGLB": "76f2390fb00a3a431b5d963ff3d25588a2e6403f346232361937535a299ae79f",
+    "engine": {
+      "entry": "/guest-silver-suit/body.pmx",
+      "loader": "Babylon-MMD RegisterPmxLoader",
+      "builder": "PetMaterialBuilder",
+      "engine": "9.18.0",
+      "sharedSkeleton": [
+        true,
+        true
+      ],
+      "skeletons": [
+        73
+      ],
+      "meshes": 3,
+      "vertices": [
+        0,
+        2672,
+        4691
+      ],
+      "triangles": [
+        0,
+        3615,
+        5317
+      ],
+      "textures": [
+        {
+          "ready": true,
+          "size": {
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "ready": true,
+          "size": {
+            "width": 1024,
+            "height": 1024
+          }
+        }
+      ],
+      "scope": "static rest poses, local WebGL"
+    }
+  },
+  "round-glasses": {
+    "vertices": 8343,
+    "triangles": 8852,
+    "pmxBytes": 414756,
+    "bones": 73,
+    "bonesIdentical": true,
+    "boneSHA256": "f6f8f6d82e789c10ed937ec82a44f4c186c8c8bc028fe11cf313a200c3c7f51e",
+    "weightMaxSumError": 4.470348358154297e-08,
+    "positiveBones": 65,
+    "weightTypes": {
+      "0": 4745,
+      "1": 2125,
+      "2": 1473
+    },
+    "unweighted": 0,
+    "armDegrees": 5.9604,
+    "elbowWristBefore": [
+      0.389962953985,
+      0.7798391248560442
+    ],
+    "elbowWristAfter": [
+      0.1846853330389579,
+      0.17589418865069747
+    ],
+    "neckTipLift": 0.36,
+    "neckTipForward": 0.16,
+    "neckTipVertices": 13,
+    "materials": [
+      [
+        "Head",
+        0,
+        1,
+        3444
+      ],
+      [
+        "Body",
+        0,
+        1,
+        5408
+      ]
+    ],
+    "height": 22.137001037597656,
+    "inputFaces": [
+      3444,
+      5408
+    ],
+    "inputVertices": [
+      1793,
+      2737
+    ],
+    "rawGLBsha256": [
+      "932387f62d1e448f04e7e1aca17b50c842e0c23878e0940b80395b5b492810d9",
+      "d6bc2cdf9c0ba8603be019631becb6eaf7decbd3b7cbd966b2a4595c470cad69"
+    ],
+    "neckCenter": [
+      -0.03737813637914489,
+      18.913111545988258,
+      0.3177108441313652
+    ],
+    "headTranslation": [
+      -0.03737813637914489,
+      18.610000000000003,
+      0.06771084413136519
+    ],
+    "headHeight": 3.5270010375976533,
+    "bodyHeight": 19.1,
+    "uvCoverageEstimate": 0.7822574973106384,
+    "uvCharts": 534,
+    "uvSeamCopies": 3813,
+    "skippedUV": 0,
+    "bounds": [
+      [
+        [
+          125,
+          42,
+          551,
+          528
+        ],
+        [
+          85,
+          47,
+          558,
+          527
+        ],
+        [
+          121,
+          44,
+          551,
+          520
+        ],
+        [
+          67,
+          49,
+          531,
+          523
+        ]
+      ],
+      [
+        [
+          80,
+          49,
+          548,
+          579
+        ],
+        [
+          251,
+          49,
+          351,
+          578
+        ],
+        [
+          80,
+          46,
+          551,
+          581
+        ],
+        [
+          263,
+          47,
+          371,
+          581
+        ]
+      ]
+    ],
+    "textureBytes": 517926,
+    "totalBytes": 932682,
+    "textureSize": [
+      1024,
+      1024
+    ],
+    "zeroAreaTriangles": 0,
+    "name": "빌 게이츠",
+    "headSimilarityError": 9.547673170056583e-07,
+    "neckCentralMinOpaquePixels": {
+      "head": 140,
+      "quarter": 159,
+      "side": 155
+    },
+    "GLBbytes": 840504,
+    "hashPMX": "756030cd37022a15c9d09e983f67218ef0c31d2ab123c3f9111162a706f08202",
+    "hashPNG": "23ac861c14020d37937d53ca0923f9d5185b2ba6f04ae061ae050f0beccaecf9",
+    "hashGLB": "2387853d746727fada511cffcab57a35f35f339621040382b83328d3dc277d04",
+    "engine": {
+      "entry": "/guest-round-glasses/body.pmx",
+      "loader": "Babylon-MMD RegisterPmxLoader",
+      "builder": "PetMaterialBuilder",
+      "engine": "9.18.0",
+      "sharedSkeleton": [
+        true,
+        true
+      ],
+      "skeletons": [
+        73
+      ],
+      "meshes": 3,
+      "vertices": [
+        0,
+        3633,
+        4710
+      ],
+      "triangles": [
+        0,
+        3444,
+        5408
+      ],
+      "textures": [
+        {
+          "ready": true,
+          "size": {
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "ready": true,
+          "size": {
+            "width": 1024,
+            "height": 1024
+          }
+        }
+      ],
+      "scope": "static rest poses, local WebGL"
+    }
+  },
+  "black-jacket": {
+    "vertices": 7945,
+    "triangles": 8770,
+    "pmxBytes": 397671,
+    "bones": 73,
+    "bonesIdentical": true,
+    "boneSHA256": "f6f8f6d82e789c10ed937ec82a44f4c186c8c8bc028fe11cf313a200c3c7f51e",
+    "weightMaxSumError": 4.470348358154297e-08,
+    "positiveBones": 65,
+    "weightTypes": {
+      "0": 4234,
+      "1": 2383,
+      "2": 1328
+    },
+    "unweighted": 0,
+    "armDegrees": 7.4312,
+    "elbowWristBefore": [
+      0.46002871052518934,
+      0.9899362559567213
+    ],
+    "elbowWristAfter": [
+      0.10941161761888966,
+      0.21913396235946164
+    ],
+    "neckTipLift": 0.36,
+    "neckTipForward": 0.17,
+    "neckTipVertices": 25,
+    "materials": [
+      [
+        "Head",
+        0,
+        1,
+        3425
+      ],
+      [
+        "Body",
+        0,
+        1,
+        5345
+      ]
+    ],
+    "height": 22.137001037597656,
+    "inputFaces": [
+      3425,
+      5345
+    ],
+    "inputVertices": [
+      1724,
+      2706
+    ],
+    "rawGLBsha256": [
+      "88c06ab0b4f077fd204e2da2249d10ffda2a404933ab2afcd5b7697b048247c6",
+      "1fae45e356df1738da6865e64e5b2e56ec7dfad666fbe32a7558eb7312b0573e"
+    ],
+    "neckCenter": [
+      0.018688382001305737,
+      18.987866927592954,
+      0.5606659234619888
+    ],
+    "headTranslation": [
+      0.018688382001305737,
+      18.610000000000003,
+      0.37066592346198884
+    ],
+    "headHeight": 3.5270010375976533,
+    "bodyHeight": 19.1,
+    "uvCoverageEstimate": 0.7458502054214478,
+    "uvCharts": 424,
+    "uvSeamCopies": 3515,
+    "skippedUV": 0,
+    "bounds": [
+      [
+        [
+          128,
+          42,
+          499,
+          544
+        ],
+        [
+          86,
+          43,
+          559,
+          549
+        ],
+        [
+          128,
+          49,
+          508,
+          529
+        ],
+        [
+          77,
+          43,
+          540,
+          550
+        ]
+      ],
+      [
+        [
+          85,
+          40,
+          551,
+          576
+        ],
+        [
+          245,
+          41,
+          357,
+          576
+        ],
+        [
+          84,
+          38,
+          553,
+          581
+        ],
+        [
+          253,
+          41,
+          371,
+          581
+        ]
+      ]
+    ],
+    "textureBytes": 534123,
+    "totalBytes": 931794,
+    "textureSize": [
+      1024,
+      1024
+    ],
+    "zeroAreaTriangles": 0,
+    "name": "일론 머스크",
+    "headSimilarityError": 9.538066021064804e-07,
+    "neckCentralMinOpaquePixels": {
+      "head": 135,
+      "quarter": 148,
+      "side": 119
+    },
+    "GLBbytes": 843468,
+    "hashPMX": "c4b4ebb163480165bde313faf04cf26d3d92dbb3703d28a1ea2d06395a0698ad",
+    "hashPNG": "e715c6e2fd1d989e5aeb7fd1cb171bb627ab3947fbe214d44c11b9dd753af66a",
+    "hashGLB": "bdab758edffaf61bad278512406ce1c8ea1c64b62d1970cbd8a30884aaad5474",
+    "engine": {
+      "entry": "/guest-black-jacket/body.pmx",
+      "loader": "Babylon-MMD RegisterPmxLoader",
+      "builder": "PetMaterialBuilder",
+      "engine": "9.18.0",
+      "sharedSkeleton": [
+        true,
+        true
+      ],
+      "skeletons": [
+        73
+      ],
+      "meshes": 3,
+      "vertices": [
+        0,
+        3068,
+        4877
+      ],
+      "triangles": [
+        0,
+        3425,
+        5345
+      ],
+      "textures": [
+        {
+          "ready": true,
+          "size": {
+            "width": 16,
+            "height": 16
+          }
+        },
+        {
+          "ready": true,
+          "size": {
+            "width": 1024,
+            "height": 1024
+          }
+        }
+      ],
+      "scope": "static rest poses, local WebGL"
+    }
+  }
+}

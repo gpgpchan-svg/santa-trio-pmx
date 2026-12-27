@@ -2,6 +2,8 @@
 
 **토킹바 배포본** · [지피짱 01](models/Gipi/) · [젠슨](versions/Jensen/030bf3793bf1b09f/) · [버전 목록과 캐릭터별 수정 요청](docs/character-feedback.ko.md)
 
+**[남성 손님 5인 · 올트먼, 트럼프, 클린턴, 게이츠, 머스크](guests/)** · [리깅된 PMX 5종 ZIP 받기](https://raw.githubusercontent.com/gpgpchan-svg/santa-trio-pmx/main/guests/TalkingBar-5-PMX-1K.zip)
+
 지피짱 01은 `models/Gipi`에서 받으세요. 작은 수정은 같은 폴더에 덮어쓰며 이전 세대인 [R5](versions/Gipi/R5/)만 별도로 보관합니다.
 
 토킹바의 산타 유니폼을 입은 지피짱, 잼짱, 클로짱입니다. 세 캐릭터의 PMX 2.0 모델, Tripo에 실제로 입력한 네 방향 원화 24장, R4 재생성 코드와 검증 자료를 담았습니다.
