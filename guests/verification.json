@@ -61,12 +61,26 @@
     "headTranslation": [
       -0.056067017426462806,
       18.610000000000003,
-      0.30459937834693035
+      0.47909937834693034
     ],
     "headHeight": 3.6001058959960908,
     "bodyHeight": 19.1,
     "uvCharts": 414,
     "uvSeamCopies": 3411,
+    "posture": {
+      "collarZ": 0.5980436066165566,
+      "jawRimZBefore": 0.37857410311698914,
+      "jawRimZAfter": 0.5530741031169891,
+      "forwardBefore": 0.2194695034995675,
+      "forwardAfter": 0.04496950349956752,
+      "moveBack": 0.1745,
+      "referenceEarPx": 346,
+      "estimatedEarZBefore": 0.30774193548387097,
+      "estimatedEarZAfter": 0.48224193548387095,
+      "upperArmPivotZ": 0.538416862487793,
+      "neckBoneZ": 0.14737792313098907,
+      "headBoneZ": 0.13495592772960663
+    },
     "neckBridge": {
       "headEdges": 29,
       "bodyEdges": 12,
@@ -145,16 +159,16 @@
     ],
     "zeroAreaTriangles": 0,
     "name": "샘 올트먼",
-    "headSimilarityError": 9.528585487220133e-07,
+    "headSimilarityError": 9.554883588051585e-07,
     "neckCentralMinOpaquePixels": {
       "head": 153,
-      "quarter": 156,
-      "side": 126
+      "quarter": 148,
+      "side": 124
     },
-    "GLBbytes": 812164,
-    "hashPMX": "80f6826cc65cb060407728b1737dcd04fdd55079890772202af15d3896cfd9a1",
+    "GLBbytes": 812160,
+    "hashPMX": "db18d8b0447bc48fd9c35d302c33e97096128fc6b4ece16165da09915bcbb980",
     "hashPNG": "42be88352c4e51077deb50c283b791f74bfd12615f361dcd475f0281936a1d2b",
-    "hashGLB": "6f82e7aeada43c6150fba5bdf6ca78c646392fcd6fbfe31463bda0851ffd1042",
+    "hashGLB": "12887716bc5bc1d1d1259ee95a843bd78476e49c15c9662f01785280f9919d8e",
     "engine": {
       "entry": "/guest-mannequin/body.pmx",
       "loader": "Babylon-MMD RegisterPmxLoader",
@@ -259,12 +273,26 @@
     "headTranslation": [
       -4.812229402739732e-07,
       18.610000000000003,
-      0.19853285105494373
+      0.38833285105494375
     ],
     "headHeight": 3.594000473022458,
     "bodyHeight": 19.1,
     "uvCharts": 397,
     "uvSeamCopies": 3212,
+    "posture": {
+      "collarZ": 0.4298439621925354,
+      "jawRimZBefore": 0.19501610100269318,
+      "jawRimZAfter": 0.38481610100269315,
+      "forwardBefore": 0.23482786118984222,
+      "forwardAfter": 0.04502786118984223,
+      "moveBack": 0.1898,
+      "referenceEarPx": 340,
+      "estimatedEarZBefore": 0.2564516129032258,
+      "estimatedEarZAfter": 0.4462516129032258,
+      "upperArmPivotZ": 0.538416862487793,
+      "neckBoneZ": 0.14737792313098907,
+      "headBoneZ": 0.13495592772960663
+    },
     "neckBridge": {
       "headEdges": 22,
       "bodyEdges": 16,
@@ -343,16 +371,16 @@
     ],
     "zeroAreaTriangles": 0,
     "name": "도널드 트럼프",
-    "headSimilarityError": 9.546838419264259e-07,
+    "headSimilarityError": 9.641572636665835e-07,
     "neckCentralMinOpaquePixels": {
       "head": 157,
-      "quarter": 173,
-      "side": 153
+      "quarter": 161,
+      "side": 149
     },
     "GLBbytes": 782284,
-    "hashPMX": "4da2ca221b0f9747c5afbb3a187fbef92f066a7155136c97e8cb6d8adb040b08",
+    "hashPMX": "a7f74450567f2864f4bd3a790440ef616ce88b500695a36df2a2adad78cb39b1",
     "hashPNG": "6d2c7c2ba327e809c62474c448207f67f19eba96719e2e04c7c38826747715a7",
-    "hashGLB": "d528e2762a82b8eeed5e781f70ff314e3aed07313b26aefe77494511bcaae1d5",
+    "hashGLB": "c11ed6e596302eeca324eeca4d22acc958ca0c394cb44eba7f3c92e10c3744a4",
     "engine": {
       "entry": "/guest-gold-sweep/body.pmx",
       "loader": "Babylon-MMD RegisterPmxLoader",
@@ -457,12 +485,26 @@
     "headTranslation": [
       -4.990460120701812e-07,
       18.610000000000003,
-      0.2832882326596404
+      0.43698823265964043
     ],
     "headHeight": 3.594000473022458,
     "bodyHeight": 19.1,
     "uvCharts": 328,
     "uvSeamCopies": 2836,
+    "posture": {
+      "collarZ": 0.5387255251407623,
+      "jawRimZBefore": 0.3079046308994293,
+      "jawRimZAfter": 0.4616046308994293,
+      "forwardBefore": 0.230820894241333,
+      "forwardAfter": 0.077120894241333,
+      "moveBack": 0.1537,
+      "referenceEarPx": 355,
+      "estimatedEarZBefore": 0.38467741935483873,
+      "estimatedEarZAfter": 0.5383774193548387,
+      "upperArmPivotZ": 0.538416862487793,
+      "neckBoneZ": 0.14737792313098907,
+      "headBoneZ": 0.13495592772960663
+    },
     "neckBridge": {
       "headEdges": 15,
       "bodyEdges": 16,
@@ -541,16 +583,16 @@
     ],
     "zeroAreaTriangles": 0,
     "name": "빌 클린턴",
-    "headSimilarityError": 9.545281343473366e-07,
+    "headSimilarityError": 9.547608229187442e-07,
     "neckCentralMinOpaquePixels": {
       "head": 121,
-      "quarter": 156,
-      "side": 141
+      "quarter": 147,
+      "side": 133
     },
     "GLBbytes": 769308,
-    "hashPMX": "ce81595fcb0ea9316ca0251a1a9bbc9e5a5220787f5aa375104da6a2d5813c09",
+    "hashPMX": "0a509a4e4b54f1573536973e459d9ce7fcabbfcbf131c667297f5406f166d0fc",
     "hashPNG": "238f62a5c49b3e430399cfd58afdf176374fa6f208cb314bacca5411129a74b3",
-    "hashGLB": "b91023a6a5c449c9286ab17005ca0de868e281c7a89619c59c42f6c936eba8b9",
+    "hashGLB": "91151a92a42a36d8acb736f96de159df6ced5314f8f6e9bc5c563da28e3644cc",
     "engine": {
       "entry": "/guest-silver-suit/body.pmx",
       "loader": "Babylon-MMD RegisterPmxLoader",
@@ -655,12 +697,26 @@
     "headTranslation": [
       -0.03737813637914489,
       18.610000000000003,
-      0.06771084413136519
+      0.4110108441313652
     ],
     "headHeight": 3.5270010375976533,
     "bodyHeight": 19.1,
     "uvCharts": 535,
     "uvSeamCopies": 3831,
+    "posture": {
+      "collarZ": 0.4111550822854042,
+      "jawRimZBefore": 0.02284678816795349,
+      "jawRimZAfter": 0.3661467881679535,
+      "forwardBefore": 0.3883082941174507,
+      "forwardAfter": 0.04500829411745072,
+      "moveBack": 0.3433,
+      "referenceEarPx": 314,
+      "estimatedEarZBefore": 0.034193548387096775,
+      "estimatedEarZAfter": 0.37749354838709676,
+      "upperArmPivotZ": 0.538416862487793,
+      "neckBoneZ": 0.14737792313098907,
+      "headBoneZ": 0.13495592772960663
+    },
     "neckBridge": {
       "headEdges": 19,
       "bodyEdges": 12,
@@ -739,16 +795,16 @@
     ],
     "zeroAreaTriangles": 0,
     "name": "빌 게이츠",
-    "headSimilarityError": 9.547673170056583e-07,
+    "headSimilarityError": 9.66303678643519e-07,
     "neckCentralMinOpaquePixels": {
       "head": 140,
-      "quarter": 157,
-      "side": 157
+      "quarter": 136,
+      "side": 152
     },
     "GLBbytes": 836172,
-    "hashPMX": "e0572ea64e679ef2c60804c84d3f94338c5cae81c8ef0a7627dbe64e3bb28b80",
+    "hashPMX": "a3059ada4e8f6b4c4ee9cd3ba63ed569a9db9bb5eabd8a0695ca0dc8e519d32c",
     "hashPNG": "32cfd1b07e63f84e300af2fbf4732e5d67691a98498ddcace128bea062277979",
-    "hashGLB": "42e39676028bc22fb8706a241bc4aa0ec4aa05925371d891b0d798fadbfc8b6b",
+    "hashGLB": "139a1024cfb3c6116f2dc457eeafa9657abdf9627e6126ea84b041ec681e54ac",
     "engine": {
       "entry": "/guest-round-glasses/body.pmx",
       "loader": "Babylon-MMD RegisterPmxLoader",
@@ -859,6 +915,20 @@
     "bodyHeight": 19.1,
     "uvCharts": 425,
     "uvSeamCopies": 3524,
+    "posture": {
+      "collarZ": 0.6167324539273977,
+      "jawRimZBefore": 0.570828415453434,
+      "jawRimZAfter": 0.570828415453434,
+      "forwardBefore": 0.04590403847396374,
+      "forwardAfter": 0.04590403847396374,
+      "moveBack": 0,
+      "referenceEarPx": 373,
+      "estimatedEarZBefore": 0.5385483870967741,
+      "estimatedEarZAfter": 0.5385483870967741,
+      "upperArmPivotZ": 0.538416862487793,
+      "neckBoneZ": 0.14737792313098907,
+      "headBoneZ": 0.13495592772960663
+    },
     "neckBridge": {
       "headEdges": 19,
       "bodyEdges": 12,

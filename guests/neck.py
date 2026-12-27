@@ -106,6 +106,29 @@ def chart(uv, f, param):
     raise ValueError('no padded chart fits the neck')
 
 
+# Manual ear canal landmarks in the 620 px side views at commit 99d9387.
+# The 5.30-unit orthographic view is centred on Z=0 and +Z points to the back.
+EAR_X = {'mannequin': 346, 'gold-sweep': 340, 'silver-suit': 355,
+         'round-glasses': 314, 'black-jacket': 373}
+
+
+def align_profile(key, bottom, top, bones):
+    """Estimate forward offset on the actual neck opening, bounded by the arm pivots."""
+    collar_z, jaw_z = [float((q[:,2].max()+q[:,2].min())*.5) for q in (bottom, top)]
+    gap = collar_z - jaw_z
+    ear_z = (EAR_X[key] - 310.) * 5.30 / 620
+    shoulder_z = (bones[5]['xyz'][2]+bones[32]['xyz'][2])*.5
+    # Retain a small natural forward incline. Ignore near-neutral differences.
+    limit = max(0., shoulder_z-ear_z)
+    dz = round(min(gap-.045,limit), 4) if gap > .070 else 0.
+    assert 0 <= dz <= .4 and abs(gap-dz) <= .10
+    return dict(collarZ=collar_z, jawRimZBefore=jaw_z, jawRimZAfter=jaw_z+dz,
+                forwardBefore=gap, forwardAfter=gap-dz, moveBack=dz,
+                referenceEarPx=EAR_X[key], estimatedEarZBefore=ear_z,
+                estimatedEarZAfter=ear_z+dz, upperArmPivotZ=shoulder_z,
+                neckBoneZ=bones[58]['xyz'][2], headBoneZ=bones[59]['xyz'][2])
+
+
 def stitch(key):
     pmx = Path('build') / key / 'body.pmx'
     data = parse(pmx.read_bytes())
@@ -158,7 +181,14 @@ def stitch(key):
     old = np.vstack((head,body))
     active, remap = np.unique(old.ravel(),return_inverse=True)
     final = np.vstack((remap.reshape(-1,3), patch+len(active)))
+    # Freeze the UV layout and triangulation first. Move the head as a rigid unit.
+    # Only the new neck rings interpolate the offset. No collar vertices move.
+    report['posture'] = align_profile(key, bottom, top, data['bones'])
+    dz = report['posture']['moveBack']
+    report['headTranslation'][2] += dz
     positions = np.vstack((p[active],patch_p))
+    positions[np.unique(final[:len(head)]),2] += dz
+    positions[len(active):,2] += dz * param[:,1]
     blend = np.clip((height-18.12)/1.15,0,1)
     affected = np.isin(inv,lo)
     wt[affected] = 0

@@ -1,6 +1,6 @@
 # 토킹바 남성 손님 5인
 
-**[PMX 5종 다운로드 · ZIP 3.69 MB](https://raw.githubusercontent.com/gpgpchan-svg/santa-trio-pmx/main/guests/TalkingBar-5-PMX-1K.zip)** · [목 보정 전후](preview/neck.png) · [옆얼굴과 목](preview/profiles.png) · [상반신과 뒷모습](preview/back.png) · [머리와 몸 원화](preview/refs.png)
+**[PMX 5종 다운로드 · ZIP 3.69 MB](https://raw.githubusercontent.com/gpgpchan-svg/santa-trio-pmx/main/guests/TalkingBar-5-PMX-1K.zip)** · [측면 정렬 전후](preview/posture.png) · [반대쪽 비교](preview/posture-reverse.png) · [옆얼굴과 목](preview/profiles.png) · [상반신과 뒷모습](preview/back.png) · [머리와 몸 원화](preview/refs.png)
 
 ![Babylon-MMD에서 연 5명의 정면과 전신](preview/cast.png)
 
@@ -21,11 +21,40 @@
 3. 골격은 [젠슨](../models/Jensen/)과 동일한 본 73개입니다. 원래 슬롯의 표면에서 삼각형 보간으로 얻은 몸 웨이트를 [bindings](bindings/)에 저장했습니다. 머리 정점은 頭 본에 100% 연결하고 목 윗부분은 首와 頭의 웨이트를 섞었습니다. 표의 마지막 열은 양쪽 가중치가 각각 0.001을 넘는 몸 정점 수입니다.
 4. [bake.cjs](bake.cjs)로 각 파트의 변형 전 좌표에서 색상을 투영했습니다. [컬러 GLB](colored/)는 정적 확인용입니다. 본과 웨이트가 있는 파일은 [PMX](build/)입니다.
 
-## 목 연결부 보정
+## 머리와 어깨의 측면 정렬
+
+![같은 배율의 옆모습](preview/posture.png)
+
+[반대쪽에서 보기](preview/posture-reverse.png) · [직전 버전](https://github.com/gpgpchan-svg/santa-trio-pmx/tree/99d9387899f151695cebd0a18f74c6b70ce698e8/guests)
+
+초기 조립에서 머리를 앞으로 옮긴 값이 목 연결 뒤에도 남아 있었습니다. 아래 표의 전방 거리는 옷깃 쪽 목 단면의 중심보다 머리 쪽 단면의 중심이 얼마나 앞에 있는지를 나타냅니다. 각 단면의 앞뒤 끝점 중간을 사용했으며 단위는 PMX입니다. 마지막 열만 키 180 cm로 환산했습니다.
+
+| 캐릭터 | 보정 전 전방 거리 | 보정 후 전방 거리 | 뒤로 이동 | 환산 거리 |
+|---|---:|---:|---:|---:|
+| 샘 올트먼 | 0.219 | 0.045 | 0.1745 | 1.4 cm |
+| 도널드 트럼프 | 0.235 | 0.045 | 0.1898 | 1.5 cm |
+| 빌 클린턴 | 0.231 | 0.077 | 0.1537 | 1.2 cm |
+| 빌 게이츠 | 0.388 | 0.045 | 0.3433 | 2.8 cm |
+| 일론 머스크 | 0.046 | 0.046 | 0.0000 | 유지 |
+
+머리 전체를 뒤로 평행 이동하고 새 목 연결부에서만 이동량을 점차 줄였습니다. 귀 위치는 이전 620픽셀 측면 렌더에서 수동으로 짚었습니다. 귀가 양쪽 위팔 시작 본의 중간보다 뒤로 넘어가지 않게 이동량을 제한했습니다. 0.070 이내는 원래 위치를 유지했고 그 밖에는 0.045를 목표로 삼았습니다. 이 수치는 이 모델에서 자연스러운 자세를 잡기 위한 설정입니다.
+
+[측면 검사](check_posture.py)는 두 측면에서 820픽셀 렌더의 이동량을 대조하고 정점 위치와 UV, 삼각형, 웨이트, 본, PNG를 이전 커밋과 비교합니다. 머리와 연결부 이외의 정점은 그대로이고 머스크의 PMX는 이전과 바이트 단위로 동일합니다. 좌우 실측 이동량과 계산값의 차이는 1픽셀 이내입니다. 기존의 턱 밑 음영과 옷깃 질감은 유지했습니다.
+
+측면 비교를 다시 만들려면 이전 커밋이 있는 Git 체크아웃과 로컬 검증용 엔진을 준비하고 아래 명령을 실행하세요. 저장된 렌더와 파일을 대조하려면 마지막 명령만 실행하면 됩니다.
+
+```bash
+POSTURE_VARIANT=before node render.cjs
+POSTURE_VARIANT=after node render.cjs
+node posture-board.cjs
+python3 check_posture.py
+```
+
+## 이전 단계의 목 연결부 보정
 
 ![옆모습의 턱과 목 연결 전후](preview/neck.png)
 
-[초기 합본](https://github.com/gpgpchan-svg/santa-trio-pmx/tree/e3c28c3db7044a8d433bf0ce1a9d5b16fc044790/guests)은 머리 밑의 열린 가장자리와 몸의 막힌 목 끝이 겹치면서 옆에서 단차가 보였습니다. 새 연결부는 기존 UV의 빈 공간을 이용합니다. 윗부분은 해당 머리의 턱 밑 원화 색에서, 아래는 옷깃 표면 색에서 이어집니다. 원래 머리 정점과 UV 좌표는 유지했습니다.
+[초기 합본](https://github.com/gpgpchan-svg/santa-trio-pmx/tree/e3c28c3db7044a8d433bf0ce1a9d5b16fc044790/guests)은 머리 밑의 열린 가장자리와 몸의 막힌 목 끝이 겹치면서 옆에서 단차가 보였습니다. 새 연결부는 기존 UV의 빈 공간을 이용합니다. 윗부분은 해당 머리의 턱 밑 원화 색에서, 아래는 옷깃 표면 색에서 이어집니다. 이 단계에서는 원래 머리 정점과 UV 좌표를 유지했습니다.
 
 검사 시 UV 경계에서 중복된 좌표를 합쳐 새 삼각형의 모든 변이 서로 반대 방향으로 정확히 한 번씩 짝을 이루는지 확인합니다. 경계 웨이트 불일치, 연결부의 열린 변, 정점 법선과 반대 방향을 향한 연결 삼각형은 각각 0개입니다. 이 검사는 새 목 연결부에 한정합니다.
 
