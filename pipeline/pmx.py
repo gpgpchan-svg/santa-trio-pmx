@@ -278,9 +278,16 @@ class Model:
         check(r.pos == len(data), "Unexpected trailing PMX content")
 
     def check_release(self, actor, *, current=False):
-        check(self.names == ["Singularity " + actor]*2, "Unexpected PMX model name")
-        check(len(self.morphs) == 16 and self.morphs[-1] == ALIAS, "Missing speech alias")
-        check(len(self.bones) == (245 if current else 218) and len(self.bodies) == 149 and self.joints == 132,
+        body01 = current and actor == "Gipi"
+        name = "Singularity " + actor
+        check(self.names == [name, "Gipi - Santa Body 01" if body01 else name], "Unexpected PMX model name")
+        if body01:
+            check(self.morphs == ["困る", "眉上", "笑い", "まばたき", *"あいうえお", "にこり",
+                                  "BarSkirtFold", ALIAS, "照れ"], "Unexpected Body 01 morphs")
+        else:
+            check(len(self.morphs) == 16 and self.morphs[-1] == ALIAS, "Missing speech alias")
+        check(len(self.bones) == (245 if current else 218)
+              and (len(self.bodies), self.joints) == ((165, 282) if body01 else (149, 132)),
               "Unexpected rig counts")
         if current:
             helpers = {side + joint + end for side in "左右"
@@ -305,7 +312,7 @@ class Model:
             if area == "skirt":
                 centers.add(b.center)
             touched[area] += 1
-        # Several front rows share centres. All 30 x 4 bindings now respond.
+        # R5 shares several front centres. Body 01 has one per skirt body.
         check(touched == {"hair": 10, "chest": 2, "skirt": 120 if current else 24}
-              and len(centers) == (88 if current else 24),
+              and len(centers) == (120 if body01 else 88 if current else 24),
               "Invalid touch target layout")

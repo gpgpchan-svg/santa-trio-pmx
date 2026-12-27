@@ -11,6 +11,11 @@ from pmx import MODELS, Model, check
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_MODELS = HERE.parent / "models"
+BODY01_SIZES = {
+    "Body01.png": (2048, 2048), "Knit01.png": (2048, 2048),
+    "Velvet01.png": (3072, 3072), "SkyTrim.png": (1024, 1152),
+    "Flush.png": (256, 256), "Lacquer.png": (256, 256),
+}
 
 
 def sha256(blob):
@@ -21,11 +26,11 @@ def manifest(baseline=False, *, r4=False):
     name = "source/BASELINE.sha256" if baseline else ("source/R4.sha256" if r4 else "models.sha256")
     lines = (HERE.parent / name).read_text(encoding="utf-8").splitlines()
     hashes = {path.removeprefix("./"): digest for digest, path in (s.split("  ", 1) for s in lines)}
-    check(len(lines) == len(hashes) == (49 if baseline else 52), "Invalid release manifest")
+    check(len(lines) == len(hashes) == (49 if baseline else 52 if r4 else 55), "Invalid release manifest")
     return hashes
 
 
-def png(data, portrait):
+def png(data, portrait, texture_size=(1024, 1024)):
     check(data.startswith(b"\x89PNG\r\n\x1a\n"), "Bad PNG signature")
     offset, size = 8, None
     pixels = bytearray()
@@ -41,7 +46,7 @@ def png(data, portrait):
         if kind == b"IHDR":
             check(start == 8 and length == 13, "Invalid PNG header")
             w, h, depth, color, comp, filt, interlace = struct.unpack(">II5B", chunk)
-            check((w, h) == ((645, 760) if portrait else (1024, 1024)), "Unexpected PNG size")
+            check((w, h) == ((645, 760) if portrait else texture_size), "Unexpected PNG size")
             check(depth == 8 and color in (2, 6) and comp == filt == interlace == 0,
                   "Expected 8-bit RGB or RGBA, non-interlaced PNG")
             stride = 1 + w * (4 if color == 6 else 3)
@@ -64,12 +69,13 @@ def validate_actor(actor, files, hashes, *, current=False):
     check(pmx_file in files, f"Missing {pmx_file}")
     model = Model(files[pmx_file])
     model.check_release(actor, current=current)
+    sizes = BODY01_SIZES if current and actor == "Gipi" else {}
     check(set(files) == {pmx_file, "portrait.png", *model.textures},
           f"{actor} has missing or extra model files")
     for name, data in files.items():
         if name != pmx_file:
             try:
-                png(data, name == "portrait.png")
+                png(data, name == "portrait.png", sizes.get(name, (1024, 1024)))
             except (ValueError, zlib.error) as exc:
                 raise ValueError(f"{actor}/{name} - {exc}") from exc
         relative = actor + "/" + name
