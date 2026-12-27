@@ -278,9 +278,9 @@ class Model:
         check(r.pos == len(data), "Unexpected trailing PMX content")
 
     def check_release(self, actor, *, current=False):
-        body01 = current and actor == "Gipi"
+        body01 = current and actor in ("Gipi", "Gemini")
         name = "Singularity " + actor
-        check(self.names == [name, "Gipi - Santa Body 01" if body01 else name], "Unexpected PMX model name")
+        check(self.names == [name, f"{actor} - Santa Body 01" if body01 else name], "Unexpected PMX model name")
         if body01:
             check(self.morphs == ["困る", "眉上", "笑い", "まばたき", *"あいうえお", "にこり",
                                   "BarSkirtFold", ALIAS, "照れ"], "Unexpected Body 01 morphs")

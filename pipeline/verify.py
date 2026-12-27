@@ -26,7 +26,7 @@ def manifest(baseline=False, *, r4=False):
     name = "source/BASELINE.sha256" if baseline else ("source/R4.sha256" if r4 else "models.sha256")
     lines = (HERE.parent / name).read_text(encoding="utf-8").splitlines()
     hashes = {path.removeprefix("./"): digest for digest, path in (s.split("  ", 1) for s in lines)}
-    check(len(lines) == len(hashes) == (49 if baseline else 52 if r4 else 55), "Invalid release manifest")
+    check(len(lines) == len(hashes) == (49 if baseline else 52 if r4 else 56), "Invalid release manifest")
     return hashes
 
 
@@ -69,7 +69,9 @@ def validate_actor(actor, files, hashes, *, current=False):
     check(pmx_file in files, f"Missing {pmx_file}")
     model = Model(files[pmx_file])
     model.check_release(actor, current=current)
-    sizes = BODY01_SIZES if current and actor == "Gipi" else {}
+    sizes = BODY01_SIZES if current and actor in ("Gipi", "Gemini") else {}
+    if current and actor == "Gemini":
+        sizes = {**sizes, "GemProfile.png": (1060, 1484), "Prism01.png": (512, 1024)}
     check(set(files) == {pmx_file, "portrait.png", *model.textures},
           f"{actor} has missing or extra model files")
     for name, data in files.items():

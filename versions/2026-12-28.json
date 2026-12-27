@@ -1,0 +1,39 @@
+{
+  "guest-black-jacket": {
+    "previous": "e6ed39d3db3eb3d7",
+    "current": "5307c4ab50c642a7",
+    "path": "res/after-hours/guest/black-jacket/5307c4ab50c642a7/body.pmx"
+  },
+  "guest-gold-sweep": {
+    "previous": "910ded2a3df6f13d",
+    "current": "a1cc261721536f19",
+    "path": "res/after-hours/guest/gold-sweep/a1cc261721536f19/body.pmx"
+  },
+  "guest-mannequin": {
+    "previous": "08b1bdfaff746be2",
+    "current": "344f4d15e1ed8931",
+    "path": "res/after-hours/guest/mannequin/344f4d15e1ed8931/body.pmx"
+  },
+  "guest-round-glasses": {
+    "previous": "5c9dd582640cbfdf",
+    "current": "faf9087a511dfe19",
+    "path": "res/after-hours/guest/round-glasses/faf9087a511dfe19/body.pmx"
+  },
+  "guest-silver-suit": {
+    "previous": "d6a2e0c57173386c",
+    "current": "f16e531f351db867",
+    "path": "res/after-hours/guest/silver-suit/f16e531f351db867/body.pmx"
+  },
+  "Gipi": {
+    "edition": "01",
+    "previous": "de78deeb1482e30b",
+    "current": "edb9f6ab50488439",
+    "path": "res/character-decks/deck4/edb9f6ab50488439/Gipi/Gipi.pmx"
+  },
+  "Gemini": {
+    "edition": "01",
+    "previous": "baf1082705c04d2e",
+    "current": "49343f166010ad2f",
+    "path": "res/character-decks/deck4/49343f166010ad2f/Gemini/Gemini.pmx"
+  }
+}
