@@ -1,0 +1,101 @@
+{
+  "base": [
+    [
+      "BarLapPillowCover:Support_Yoke",
+      true,
+      494
+    ],
+    [
+      "BarLapPillowCover:Velvet_Bodice",
+      true,
+      444
+    ],
+    [
+      "BarLapPillowSkin",
+      false,
+      3525
+    ],
+    [
+      "BarLapPillowCover:Skin:Neckline",
+      true,
+      158
+    ],
+    [
+      "BarLapPillowCover:Velvet_Collar",
+      true,
+      868
+    ],
+    [
+      "BarLapPillowCover:Support_Neck",
+      true,
+      120
+    ],
+    [
+      "BarLapPillowCover:Support_Form",
+      true,
+      488
+    ],
+    [
+      "BarLapPillowCover:Support_Bodice",
+      true,
+      309
+    ],
+    [
+      "BarLapPillowCover:Support_Collar",
+      true,
+      557
+    ]
+  ],
+  "opened": [
+    [
+      "BarLapPillowCover:Support_Yoke",
+      false,
+      494
+    ],
+    [
+      "BarLapPillowCover:Velvet_Bodice",
+      false,
+      444
+    ],
+    [
+      "BarLapPillowSkin",
+      true,
+      3525
+    ],
+    [
+      "BarLapPillowCover:Skin:Neckline",
+      false,
+      158
+    ],
+    [
+      "BarLapPillowCover:Velvet_Collar",
+      false,
+      868
+    ],
+    [
+      "BarLapPillowCover:Support_Neck",
+      false,
+      120
+    ],
+    [
+      "BarLapPillowCover:Support_Form",
+      false,
+      488
+    ],
+    [
+      "BarLapPillowCover:Support_Bodice",
+      false,
+      309
+    ],
+    [
+      "BarLapPillowCover:Support_Collar",
+      false,
+      557
+    ]
+  ],
+  "restored": true,
+  "finite": true,
+  "ready": true,
+  "active": "base",
+  "bones": 218
+}

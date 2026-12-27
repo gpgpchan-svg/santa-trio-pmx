@@ -152,13 +152,15 @@ def materials(r, textures, index_count):
     return material_count
 
 
-def read_bones(r):
+def read_bones(r, positions=None):
     n = r.count(5000)
     names, parents = [], []
     for _ in range(n):
         names.append(r.text())
         r.text()
-        r.floats(3)
+        pos = r.floats(3)
+        if positions is not None:
+            positions[names[-1]] = pos
         parent, _, flags = r.read("iiH")
         check(-1 <= parent < n, "Invalid bone parent")
         parents.append(parent)

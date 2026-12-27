@@ -12,3 +12,5 @@ Thumbs.db
 /source/santa-restored/work/*/*
 !/source/santa-restored/work/*/chart.npz
 !/source/santa-restored/work/*/Fringe.png
+/rebuilt-base/
+/rebuilt-qa/

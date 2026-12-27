@@ -17,10 +17,11 @@ def sha256(blob):
     return hashlib.sha256(blob).hexdigest()
 
 
-def manifest():
-    lines = (HERE.parent / "models.sha256").read_text(encoding="utf-8").splitlines()
+def manifest(baseline=False):
+    name = "source/BASELINE.sha256" if baseline else "models.sha256"
+    lines = (HERE.parent / name).read_text(encoding="utf-8").splitlines()
     hashes = {path.removeprefix("./"): digest for digest, path in (s.split("  ", 1) for s in lines)}
-    check(len(lines) == len(hashes) == 49, "Invalid release manifest")
+    check(len(lines) == len(hashes) == (49 if baseline else 52), "Invalid release manifest")
     return hashes
 
 
@@ -80,8 +81,8 @@ def validate_actor(actor, files, hashes):
     return model
 
 
-def verify(root):
-    hashes = manifest()
+def verify(root, baseline=False):
+    hashes = manifest(baseline)
     for actor in MODELS.values():
         folder = root / actor
         check(folder.is_dir() and not folder.is_symlink(), f"Missing model directory {actor}")
@@ -91,13 +92,15 @@ def verify(root):
                   f"Unexpected directory, link or oversized file in {actor}")
             files[p.name] = p.read_bytes()
         validate_actor(actor, files, hashes)
-    print("PASS  49 original release files")
+    print(f"PASS  {len(hashes)} files")
 
 
 if __name__ == "__main__":
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("models", nargs="?", type=Path, default=DEFAULT_MODELS)
+    args.add_argument("--baseline", action="store_true", help="Check the 49-file pre-fit pack")
+    options = args.parse_args()
     try:
-        verify(args.parse_args().models)
+        verify(options.models, baseline=options.baseline)
     except (ValueError, OSError, struct.error, zlib.error) as exc:
         sys.exit(f"FAIL  {exc}")

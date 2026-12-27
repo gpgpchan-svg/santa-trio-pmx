@@ -1,4 +1,4 @@
-"""Recreate the published trio from an R1G.1 folder or ZIP and three portraits."""
+"""Recreate the pre-fit trio from an R1G.1 folder or ZIP and three portraits."""
 
 import argparse
 import contextlib
@@ -72,7 +72,7 @@ def load(source, relative):
 
 
 def assemble(source, portraits):
-    hashes = manifest()
+    hashes = manifest(baseline=True)
     output = {}
     for src, actor in MODELS.items():
         raw = load(source, f"{src}/{src}-Bar-R1.pmx")
@@ -98,7 +98,7 @@ def build(args):
             source = stack.enter_context(zipfile.ZipFile(source))
         output = assemble(source, args.portraits)
     if args.check_only:
-        print("PASS  Rebuilt 49 release files in memory")
+        print("PASS  Rebuilt 49 baseline files in memory")
         return
     args.output.mkdir(parents=True, exist_ok=False)
     for actor, files in output.items():
@@ -108,7 +108,7 @@ def build(args):
             with (folder / name).open("xb") as f:
                 f.write(blob)
             check((folder / name).read_bytes() == blob, f"Copy failed for {actor}/{name}")
-    print("PASS  Wrote 49 release files")
+    print("PASS  Wrote 49 baseline files")
 
 
 if __name__ == "__main__":
@@ -116,8 +116,8 @@ if __name__ == "__main__":
     cli.add_argument("source", type=Path, help="Folder or ZIP with GPT/, Gem/ and Clo/")
     cli.add_argument("--portraits", type=Path, default=DEFAULT_MODELS,
                      help="Root with <actor>/portrait.png for each actor")
-    cli.add_argument("--output", type=Path, default=Path("rebuilt-models"),
-                     help="New output directory (default: rebuilt-models)")
+    cli.add_argument("--output", type=Path, default=Path("rebuilt-base"),
+                     help="New output directory (default: rebuilt-base)")
     cli.add_argument("--check-only", action="store_true", help="Validate in memory without writing")
     try:
         build(cli.parse_args())

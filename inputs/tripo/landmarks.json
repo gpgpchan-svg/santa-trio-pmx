@@ -1,0 +1,195 @@
+{
+  "Gipi": {
+    "front": {
+      "eyes": [
+        [
+          438,
+          465
+        ],
+        [
+          620,
+          466
+        ]
+      ],
+      "chin": 686
+    },
+    "profile": {
+      "left": [
+        248,
+        451,
+        419,
+        659
+      ],
+      "right": [
+        783,
+        449,
+        609,
+        659
+      ]
+    },
+    "body": {
+      "front": {
+        "arm": 166,
+        "belt": 332,
+        "hem": 593,
+        "knee": 751,
+        "ankle": 1040
+      },
+      "back": {
+        "arm": 166,
+        "belt": 331,
+        "hem": 593,
+        "knee": 751,
+        "ankle": 1040
+      },
+      "left": {
+        "arm": 156,
+        "belt": 328,
+        "hem": 577,
+        "knee": 747,
+        "ankle": 1034
+      },
+      "right": {
+        "arm": 155,
+        "belt": 327,
+        "hem": 576,
+        "knee": 745,
+        "ankle": 1030
+      }
+    }
+  },
+  "Gemini": {
+    "front": {
+      "eyes": [
+        [
+          524,
+          642
+        ],
+        [
+          736,
+          642
+        ]
+      ],
+      "chin": 886
+    },
+    "profile": {
+      "left": [
+        338,
+        647,
+        576,
+        882
+      ],
+      "right": [
+        911,
+        639,
+        659,
+        879
+      ]
+    },
+    "body": {
+      "front": {
+        "shoulder": 164,
+        "elbow": 272,
+        "cuff": 403,
+        "belt": 330,
+        "hem": 590,
+        "knee": 751,
+        "ankle": 1041
+      },
+      "back": {
+        "shoulder": 164,
+        "elbow": 272,
+        "cuff": 403,
+        "belt": 328,
+        "hem": 589,
+        "knee": 751,
+        "ankle": 1041
+      },
+      "left": {
+        "shoulder": 161,
+        "elbow": 266,
+        "cuff": 403,
+        "belt": 327,
+        "hem": 582,
+        "knee": 745,
+        "ankle": 1035
+      },
+      "right": {
+        "shoulder": 160,
+        "elbow": 266,
+        "cuff": 404,
+        "belt": 328,
+        "hem": 582,
+        "knee": 746,
+        "ankle": 1035
+      }
+    }
+  },
+  "Claude": {
+    "front": {
+      "eyes": [
+        [
+          422,
+          490
+        ],
+        [
+          613,
+          490
+        ]
+      ],
+      "chin": 728
+    },
+    "profile": {
+      "left": [
+        246,
+        449,
+        425,
+        659
+      ],
+      "right": [
+        769,
+        449,
+        554,
+        659
+      ]
+    },
+    "body": {
+      "front": {
+        "shoulder": 173,
+        "elbow": 271,
+        "cuff": 395,
+        "belt": 331,
+        "hem": 595,
+        "knee": 751,
+        "ankle": 1040
+      },
+      "back": {
+        "shoulder": 171,
+        "elbow": 271,
+        "cuff": 396,
+        "belt": 329,
+        "hem": 594,
+        "knee": 752,
+        "ankle": 1040
+      },
+      "left": {
+        "shoulder": 165,
+        "elbow": 271,
+        "cuff": 408,
+        "belt": 334,
+        "hem": 593,
+        "knee": 741,
+        "ankle": 1036
+      },
+      "right": {
+        "shoulder": 165,
+        "elbow": 271,
+        "cuff": 407,
+        "belt": 333,
+        "hem": 593,
+        "knee": 741,
+        "ankle": 1036
+      }
+    }
+  }
+}

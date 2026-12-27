@@ -1,0 +1,434 @@
+{
+  "Gipi": {
+    "front": {
+      "pupilProxy": [
+        [
+          438.57,
+          466.59
+        ],
+        [
+          620.12,
+          467.15
+        ]
+      ],
+      "spacingRatio": 0.8285,
+      "heightDifferenceRatio": 0.0026
+    },
+    "profile": {
+      "left": {
+        "lashX": [
+          227,
+          280
+        ],
+        "widthRatio": 0.26,
+        "templeRatio": 0.668
+      },
+      "right": {
+        "lashX": [
+          751,
+          803
+        ],
+        "widthRatio": 0.252,
+        "templeRatio": 0.676
+      }
+    },
+    "body": {
+      "front": {
+        "bbox": [
+          30,
+          69,
+          1224,
+          1200
+        ],
+        "normalizedPct": {
+          "arm": 8.569,
+          "belt": 23.233,
+          "hem": 46.29,
+          "knee": 60.247,
+          "ankle": 85.777
+        },
+        "deltaPP": {
+          "arm": 0.0,
+          "belt": 0.0,
+          "hem": 0.0,
+          "knee": 0.0,
+          "ankle": 0.0
+        },
+        "maxAbsPP": 0.0
+      },
+      "left": {
+        "bbox": [
+          429,
+          62,
+          790,
+          1192
+        ],
+        "normalizedPct": {
+          "arm": 8.311,
+          "belt": 23.519,
+          "hem": 45.535,
+          "knee": 60.566,
+          "ankle": 85.942
+        },
+        "deltaPP": {
+          "arm": -0.258,
+          "belt": 0.286,
+          "hem": -0.755,
+          "knee": 0.319,
+          "ankle": 0.165
+        },
+        "maxAbsPP": 0.755
+      },
+      "back": {
+        "bbox": [
+          29,
+          69,
+          1224,
+          1199
+        ],
+        "normalizedPct": {
+          "arm": 8.576,
+          "belt": 23.165,
+          "hem": 46.331,
+          "knee": 60.301,
+          "ankle": 85.853
+        },
+        "deltaPP": {
+          "arm": 0.007,
+          "belt": -0.068,
+          "hem": 0.041,
+          "knee": 0.054,
+          "ankle": 0.076
+        },
+        "maxAbsPP": 0.076
+      },
+      "right": {
+        "bbox": [
+          437,
+          59,
+          799,
+          1191
+        ],
+        "normalizedPct": {
+          "arm": 8.473,
+          "belt": 23.654,
+          "hem": 45.631,
+          "knee": 60.547,
+          "ankle": 85.702
+        },
+        "deltaPP": {
+          "arm": -0.096,
+          "belt": 0.421,
+          "hem": -0.659,
+          "knee": 0.3,
+          "ankle": -0.075
+        },
+        "maxAbsPP": 0.659
+      }
+    }
+  },
+  "Gemini": {
+    "front": {
+      "pupilProxy": [
+        [
+          520.58,
+          649.17
+        ],
+        [
+          740.49,
+          648.57
+        ]
+      ],
+      "spacingRatio": 0.9274,
+      "heightDifferenceRatio": 0.0025
+    },
+    "profile": {
+      "left": {
+        "lashX": [
+          321,
+          370
+        ],
+        "widthRatio": 0.213,
+        "templeRatio": 0.877
+      },
+      "right": {
+        "lashX": [
+          866,
+          932
+        ],
+        "widthRatio": 0.279,
+        "templeRatio": 0.863
+      }
+    },
+    "body": {
+      "front": {
+        "bbox": [
+          65,
+          68,
+          1185,
+          1200
+        ],
+        "normalizedPct": {
+          "shoulder": 8.481,
+          "elbow": 18.021,
+          "cuff": 29.594,
+          "belt": 23.145,
+          "hem": 46.113,
+          "knee": 60.336,
+          "ankle": 85.954
+        },
+        "deltaPP": {
+          "shoulder": 0.0,
+          "elbow": 0.0,
+          "cuff": 0.0,
+          "belt": 0.0,
+          "hem": 0.0,
+          "knee": 0.0,
+          "ankle": 0.0
+        },
+        "maxAbsPP": 0.0,
+        "sleeveDegrees": [
+          37.11,
+          37.02
+        ]
+      },
+      "left": {
+        "bbox": [
+          458,
+          67,
+          767,
+          1188
+        ],
+        "normalizedPct": {
+          "shoulder": 8.385,
+          "elbow": 17.752,
+          "cuff": 29.973,
+          "belt": 23.194,
+          "hem": 45.941,
+          "knee": 60.482,
+          "ankle": 86.351
+        },
+        "deltaPP": {
+          "shoulder": -0.096,
+          "elbow": -0.269,
+          "cuff": 0.379,
+          "belt": 0.049,
+          "hem": -0.172,
+          "knee": 0.146,
+          "ankle": 0.397
+        },
+        "maxAbsPP": 0.397
+      },
+      "back": {
+        "bbox": [
+          66,
+          67,
+          1186,
+          1197
+        ],
+        "normalizedPct": {
+          "shoulder": 8.584,
+          "elbow": 18.142,
+          "cuff": 29.735,
+          "belt": 23.097,
+          "hem": 46.195,
+          "knee": 60.531,
+          "ankle": 86.195
+        },
+        "deltaPP": {
+          "shoulder": 0.103,
+          "elbow": 0.121,
+          "cuff": 0.141,
+          "belt": -0.048,
+          "hem": 0.082,
+          "knee": 0.195,
+          "ankle": 0.241
+        },
+        "maxAbsPP": 0.241,
+        "sleeveDegrees": [
+          37.04,
+          37.14
+        ]
+      },
+      "right": {
+        "bbox": [
+          474,
+          66,
+          788,
+          1189
+        ],
+        "normalizedPct": {
+          "shoulder": 8.37,
+          "elbow": 17.809,
+          "cuff": 30.098,
+          "belt": 23.33,
+          "hem": 45.948,
+          "knee": 60.552,
+          "ankle": 86.287
+        },
+        "deltaPP": {
+          "shoulder": -0.111,
+          "elbow": -0.212,
+          "cuff": 0.504,
+          "belt": 0.185,
+          "hem": -0.165,
+          "knee": 0.216,
+          "ankle": 0.333
+        },
+        "maxAbsPP": 0.504
+      }
+    }
+  },
+  "Claude": {
+    "front": {
+      "pupilProxy": [
+        [
+          422.17,
+          487.7
+        ],
+        [
+          613.15,
+          487.68
+        ]
+      ],
+      "spacingRatio": 0.7947,
+      "heightDifferenceRatio": 0.0001
+    },
+    "profile": {
+      "left": {
+        "lashX": [
+          227,
+          276
+        ],
+        "widthRatio": 0.238,
+        "templeRatio": 0.71
+      },
+      "right": {
+        "lashX": [
+          726,
+          787
+        ],
+        "widthRatio": 0.295,
+        "templeRatio": 0.819
+      }
+    },
+    "body": {
+      "front": {
+        "bbox": [
+          90,
+          68,
+          1162,
+          1201
+        ],
+        "normalizedPct": {
+          "shoulder": 9.267,
+          "elbow": 17.917,
+          "cuff": 28.861,
+          "belt": 23.213,
+          "hem": 46.514,
+          "knee": 60.282,
+          "ankle": 85.79
+        },
+        "deltaPP": {
+          "shoulder": 0.0,
+          "elbow": 0.0,
+          "cuff": 0.0,
+          "belt": 0.0,
+          "hem": 0.0,
+          "knee": 0.0,
+          "ankle": 0.0
+        },
+        "maxAbsPP": 0.0,
+        "sleeveDegrees": [
+          36.35,
+          36.16
+        ]
+      },
+      "left": {
+        "bbox": [
+          439,
+          69,
+          788,
+          1186
+        ],
+        "normalizedPct": {
+          "shoulder": 8.594,
+          "elbow": 18.084,
+          "cuff": 30.349,
+          "belt": 23.724,
+          "hem": 46.911,
+          "knee": 60.161,
+          "ankle": 86.571
+        },
+        "deltaPP": {
+          "shoulder": -0.673,
+          "elbow": 0.167,
+          "cuff": 1.488,
+          "belt": 0.511,
+          "hem": 0.397,
+          "knee": -0.121,
+          "ankle": 0.781
+        },
+        "maxAbsPP": 1.488
+      },
+      "back": {
+        "bbox": [
+          90,
+          69,
+          1163,
+          1194
+        ],
+        "normalizedPct": {
+          "shoulder": 9.067,
+          "elbow": 17.956,
+          "cuff": 29.067,
+          "belt": 23.111,
+          "hem": 46.667,
+          "knee": 60.711,
+          "ankle": 86.311
+        },
+        "deltaPP": {
+          "shoulder": -0.2,
+          "elbow": 0.039,
+          "cuff": 0.206,
+          "belt": -0.102,
+          "hem": 0.153,
+          "knee": 0.429,
+          "ankle": 0.521
+        },
+        "maxAbsPP": 0.521,
+        "sleeveDegrees": [
+          36.46,
+          36.47
+        ]
+      },
+      "right": {
+        "bbox": [
+          455,
+          67,
+          806,
+          1186
+        ],
+        "normalizedPct": {
+          "shoulder": 8.758,
+          "elbow": 18.231,
+          "cuff": 30.384,
+          "belt": 23.771,
+          "hem": 47.006,
+          "knee": 60.232,
+          "ankle": 86.595
+        },
+        "deltaPP": {
+          "shoulder": -0.509,
+          "elbow": 0.314,
+          "cuff": 1.523,
+          "belt": 0.558,
+          "hem": 0.492,
+          "knee": -0.05,
+          "ankle": 0.805
+        },
+        "maxAbsPP": 1.523
+      }
+    }
+  }
+}

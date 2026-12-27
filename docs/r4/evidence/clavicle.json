@@ -1,0 +1,38 @@
+{
+  "Gipi": {
+    "左肩": {
+      "shoulderRootZ": 780.0,
+      "ridgeZ": 780.08,
+      "ridgeMinusRootMM": 0.13
+    },
+    "右肩": {
+      "shoulderRootZ": 780.0,
+      "ridgeZ": 780.08,
+      "ridgeMinusRootMM": 0.13
+    }
+  },
+  "Gemini": {
+    "左肩": {
+      "shoulderRootZ": 781.0,
+      "ridgeZ": 780.72,
+      "ridgeMinusRootMM": -0.49
+    },
+    "右肩": {
+      "shoulderRootZ": 781.0,
+      "ridgeZ": 780.72,
+      "ridgeMinusRootMM": -0.49
+    }
+  },
+  "Claude": {
+    "左肩": {
+      "shoulderRootZ": 781.0,
+      "ridgeZ": 779.77,
+      "ridgeMinusRootMM": -2.18
+    },
+    "右肩": {
+      "shoulderRootZ": 781.0,
+      "ridgeZ": 779.77,
+      "ridgeMinusRootMM": -2.18
+    }
+  }
+}

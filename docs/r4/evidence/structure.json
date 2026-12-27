@@ -1,0 +1,116 @@
+{
+  "Gipi": {
+    "materials": 53,
+    "textures": 15,
+    "maxWeightError": 4.470348358154297e-08,
+    "nonManifoldEdges": 0,
+    "unreferencedVertices": 0,
+    "vertices": 68898,
+    "triangles": 125565,
+    "active": 2976,
+    "duplicate": 2023,
+    "openMatchedVertices": 65714,
+    "seamMaxMM": 0.0,
+    "minAreaRatio": 0.5422524808607171,
+    "maxAreaRatio": 2.218586772273723,
+    "areaBelowHalf": 0,
+    "flippedTriangles": 0,
+    "degenerateUV": 0,
+    "bones": 218,
+    "morphs": 16,
+    "rigidBodies": 149,
+    "joints": 132,
+    "cutHeight": 715.0,
+    "metrics": [
+      "front panel span mm",
+      "apex spacing mm",
+      "forward distance mm"
+    ],
+    "before": [
+      274.21,
+      131.42,
+      124.67
+    ],
+    "after": [
+      248.52,
+      99.57,
+      133.08
+    ]
+  },
+  "Gemini": {
+    "materials": 53,
+    "textures": 16,
+    "maxWeightError": 4.563480615615845e-08,
+    "nonManifoldEdges": 0,
+    "unreferencedVertices": 0,
+    "vertices": 73987,
+    "triangles": 127386,
+    "active": 3218,
+    "duplicate": 893,
+    "openMatchedVertices": 70545,
+    "seamMaxMM": 0.0,
+    "minAreaRatio": 0.727058874491482,
+    "maxAreaRatio": 1.2708813399461543,
+    "areaBelowHalf": 0,
+    "flippedTriangles": 0,
+    "degenerateUV": 0,
+    "bones": 218,
+    "morphs": 16,
+    "rigidBodies": 149,
+    "joints": 132,
+    "cutHeight": 720.0,
+    "metrics": [
+      "front panel span mm",
+      "apex spacing mm",
+      "forward distance mm"
+    ],
+    "before": [
+      251.08,
+      129.58,
+      108.71
+    ],
+    "after": [
+      238.36,
+      116.24,
+      113.02
+    ]
+  },
+  "Claude": {
+    "materials": 51,
+    "textures": 15,
+    "maxWeightError": 4.842877388000488e-08,
+    "nonManifoldEdges": 0,
+    "unreferencedVertices": 0,
+    "vertices": 83823,
+    "triangles": 146763,
+    "active": 3530,
+    "duplicate": 1162,
+    "openMatchedVertices": 80122,
+    "seamMaxMM": 0.0,
+    "minAreaRatio": 0.3613224787548836,
+    "maxAreaRatio": 1.5974659427690525,
+    "areaBelowHalf": 41,
+    "flippedTriangles": 0,
+    "degenerateUV": 0,
+    "bones": 218,
+    "morphs": 16,
+    "rigidBodies": 149,
+    "joints": 132,
+    "cutHeight": 720.0,
+    "metrics": [
+      "front panel span mm",
+      "apex spacing mm",
+      "forward distance mm"
+    ],
+    "before": [
+      299.54,
+      150.0,
+      119.74
+    ],
+    "after": [
+      281.38,
+      92.55,
+      129.64
+    ]
+  }
+}

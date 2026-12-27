@@ -1,0 +1,186 @@
+{
+  "input": {
+    "Gipi/Gipi.pmx": "583e64ed8098925ff9c03cac0f2477cc3f4b42a94bf127897525656071618b0e",
+    "Gipi/Folded.png": "672e789454251ca25fcf378b96ce9bb5890a5c76f10aac307528939064678bab",
+    "Gipi/Yoke.png": "bf25ff16ff39cfa1c90981e2426da6234bde8f8c0e71885bc4c4620f6d509849",
+    "Gemini/Gemini.pmx": "76d9125272b04ab90c7074282fd04ff918b54e8c6ba77e23095310383164ebfb",
+    "Gemini/Folded.png": "b96dd421e0781efbf140127f4f3783406275de1aa43ffdd1c909bc43ab749874",
+    "Gemini/Yoke.png": "3ab33749d77dcac01e0ac953fb226f3454d77ce47d35008814a167d62ccce3e9",
+    "Claude/Claude.pmx": "451350340b056525ed85ae3b32c943cd8d0dd3a65945d3cf3a921f5207da2eda",
+    "Claude/Folded.png": "dc64894371418f4665b55df781f2f69d82cde42690969ab79e6723a449b9dc2f",
+    "Claude/Yoke.png": "d8e17ad39361058cd869557fb0256da42c7542e89fcb035276df226641968d70"
+  },
+  "roles": {
+    "bartender": {
+      "name": "Singularity Gipi",
+      "bones": 218,
+      "finite": true,
+      "rigids": 149,
+      "activeBodies": 149,
+      "physics": true,
+      "textures": 53,
+      "ready": true,
+      "hair": 10,
+      "chest": 2,
+      "skirt": 120,
+      "bar": [
+        "BarLapPillowCover:Support_Yoke",
+        "BarLapPillowCover:Velvet_Bodice",
+        "BarLapPillowCover:Skin:Neckline",
+        "BarLowerPanel:Base",
+        "BarLapPillowCover:Velvet_Collar",
+        "BarLapPillowCover:Support_Neck",
+        "BarLapPillowCover:Support_Form",
+        "BarLapPillowCover:Support_Bodice",
+        "BarLapPillowCover:Support_Collar"
+      ],
+      "morph": {
+        "BarOutfitSkinMotion": 0,
+        "BarLowerPanelFold": 0,
+        "BarUpperPanelFold": 0,
+        "BarSkirtFold": 0,
+        "BarLowerTint": 0
+      },
+      "dressed": true
+    },
+    "server": {
+      "name": "Singularity Gemini",
+      "bones": 218,
+      "finite": true,
+      "rigids": 149,
+      "activeBodies": 149,
+      "physics": true,
+      "textures": 53,
+      "ready": true,
+      "hair": 10,
+      "chest": 2,
+      "skirt": 120,
+      "bar": [
+        "BarLowerPanel:Base",
+        "BarLapPillowCover:Velvet_Collar",
+        "BarLapPillowCover:Velvet_Bodice",
+        "BarLapPillowCover:Support_Yoke",
+        "BarLapPillowCover:Support_Neck",
+        "BarLapPillowCover:Support_Collar",
+        "BarLapPillowCover:Support_Bodice"
+      ],
+      "morph": {
+        "BarOutfitSkinMotion": 0,
+        "BarLowerPanelFold": 0,
+        "BarUpperPanelFold": 0,
+        "BarSkirtFold": 0,
+        "BarLowerTint": 0
+      },
+      "dressed": true
+    },
+    "lynae": {
+      "name": "Singularity Claude",
+      "bones": 218,
+      "finite": true,
+      "rigids": 149,
+      "activeBodies": 149,
+      "physics": true,
+      "textures": 51,
+      "ready": true,
+      "hair": 10,
+      "chest": 2,
+      "skirt": 120,
+      "bar": [
+        "BarLowerPanel:Base",
+        "BarLapPillowCover:Velvet_Collar",
+        "BarLapPillowCover:Velvet_Bodice",
+        "BarLapPillowCover:Support_Yoke",
+        "BarLapPillowCover:Support_Neck",
+        "BarLapPillowCover:Support_Form",
+        "BarLapPillowCover:Support_Collar",
+        "BarLapPillowCover:Support_Bodice"
+      ],
+      "morph": {
+        "BarOutfitSkinMotion": 0,
+        "BarLowerPanelFold": 0,
+        "BarUpperPanelFold": 0,
+        "BarSkirtFold": 0,
+        "BarLowerTint": 0
+      },
+      "dressed": true
+    }
+  },
+  "loaded": {
+    "Gipi/Gipi.pmx": 1,
+    "Gipi/Yoke.png": 1,
+    "Gipi/Folded.png": 1,
+    "Gemini/Gemini.pmx": 1,
+    "Gemini/Folded.png": 1,
+    "Gemini/Yoke.png": 1,
+    "Claude/Claude.pmx": 1,
+    "Claude/Folded.png": 1,
+    "Claude/Yoke.png": 1
+  },
+  "errors": [],
+  "shots": [
+    {
+      "file": "Gipi-0.png",
+      "size": [
+        375,
+        482
+      ]
+    },
+    {
+      "file": "Gipi-45.png",
+      "size": [
+        375,
+        482
+      ]
+    },
+    {
+      "file": "Gipi-90.png",
+      "size": [
+        375,
+        482
+      ]
+    },
+    {
+      "file": "Gemini-0.png",
+      "size": [
+        375,
+        482
+      ]
+    },
+    {
+      "file": "Gemini-45.png",
+      "size": [
+        375,
+        482
+      ]
+    },
+    {
+      "file": "Gemini-90.png",
+      "size": [
+        375,
+        482
+      ]
+    },
+    {
+      "file": "Claude-0.png",
+      "size": [
+        375,
+        482
+      ]
+    },
+    {
+      "file": "Claude-45.png",
+      "size": [
+        375,
+        482
+      ]
+    },
+    {
+      "file": "Claude-90.png",
+      "size": [
+        375,
+        482
+      ]
+    }
+  ],
+  "pass": true
+}

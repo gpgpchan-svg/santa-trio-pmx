@@ -1,0 +1,81 @@
+{
+  "base": [
+    [
+      "BarLapPillowCover:Velvet_Collar",
+      true,
+      2292
+    ],
+    [
+      "BarLapPillowCover:Velvet_Bodice",
+      true,
+      412
+    ],
+    [
+      "BarLapPillowSkin",
+      false,
+      4989
+    ],
+    [
+      "BarLapPillowCover:Support_Yoke",
+      true,
+      74
+    ],
+    [
+      "BarLapPillowCover:Support_Neck",
+      true,
+      174
+    ],
+    [
+      "BarLapPillowCover:Support_Collar",
+      true,
+      433
+    ],
+    [
+      "BarLapPillowCover:Support_Bodice",
+      true,
+      167
+    ]
+  ],
+  "opened": [
+    [
+      "BarLapPillowCover:Velvet_Collar",
+      false,
+      2292
+    ],
+    [
+      "BarLapPillowCover:Velvet_Bodice",
+      false,
+      412
+    ],
+    [
+      "BarLapPillowSkin",
+      true,
+      4989
+    ],
+    [
+      "BarLapPillowCover:Support_Yoke",
+      false,
+      74
+    ],
+    [
+      "BarLapPillowCover:Support_Neck",
+      false,
+      174
+    ],
+    [
+      "BarLapPillowCover:Support_Collar",
+      false,
+      433
+    ],
+    [
+      "BarLapPillowCover:Support_Bodice",
+      false,
+      167
+    ]
+  ],
+  "restored": true,
+  "finite": true,
+  "ready": true,
+  "active": "base",
+  "bones": 218
+}

@@ -1,0 +1,13 @@
+*{box-sizing:border-box}body{margin:0;color:#eff6f7;background:#101720;font:15px/1.55 system-ui,"Noto Sans KR",sans-serif;word-break:keep-all}
+main{max-width:1150px;margin:auto;padding:14px clamp(12px,3vw,32px) 60px}
+header,nav,.pair,#game{display:flex;align-items:center;gap:7px}
+header{justify-content:space-between;color:#91e4dc;letter-spacing:.11em;font-weight:750;font-size:12px}a{color:#bcd5dd;text-decoration:none;padding:10px 0}
+h1,h2{font-size:clamp(21px,3vw,28px);letter-spacing:-.04em;margin:7px 0 14px}
+h2{font-size:20px;margin:22px 0 0}nav{margin-bottom:8px}button{flex:1;min-height:43px;color:inherit;background:#233141;border:1px solid #354556;border-radius:11px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#b0e9e0;border-color:#b0e9e0;color:#112c32;font-weight:bold}
+figure{flex:1;position:relative;margin:0;border:1px solid #425162;overflow:hidden;background:radial-gradient(#78879b,#303c51);border-radius:16px}
+figure img{width:100%;display:block;aspect-ratio:640/347;object-fit:cover}
+figcaption{position:absolute;top:9px;left:9px;text-align:center;font-weight:bold;padding:4px 10px;border-radius:7px;background:#141b28e8;font-size:13px}
+figure+figure figcaption{background:#b0e9e0;color:#112c32}
+p{margin:8px 0 14px;font-size:14px;color:#bfcfd8}#game img{width:100%;border-radius:14px;display:block}#game a{flex:1;display:block;padding:0;position:relative}#game small{position:absolute;top:6px;left:6px;padding:3px 9px;border-radius:7px;background:#101720e6}
+@media(max-width:720px){.pair{flex-direction:column}figure{flex:none;width:100%}figure img{aspect-ratio:1.69}#game{align-items:flex-start;flex-wrap:wrap}#game a{min-width:45%}#game a:first-child{min-width:100%}body{font-size:14px}header{font-size:11px}main{padding-top:5px}}

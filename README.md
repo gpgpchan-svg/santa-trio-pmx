@@ -1,32 +1,46 @@
-# Santa Trio PMX
+# Santa Trio PMX · R4
 
-지피짱, 잼짱, 클로짱의 산타 유니폼 버전입니다. 세 캐릭터의 PMX 2.0 모델과 텍스처, 조립 메시부터 다시 만드는 코드, 제작 과정과 검증 기준을 담았습니다.
+토킹바의 산타 유니폼을 입은 지피짱, 잼짱, 클로짱입니다. 세 캐릭터의 PMX 2.0 모델, Tripo에 실제로 입력한 네 방향 원화 24장, 조립 메시부터 PMX를 다시 만드는 코드와 검증 자료를 담았습니다.
+
+**[전체 ZIP 받기](https://github.com/gpgpchan-svg/santa-trio-pmx/archive/refs/heads/main.zip)** · [Tripo 원화와 생성 설정](inputs/tripo/) · [R4 수정 전후와 게임 화면](docs/r4/) · [제작 과정](docs/production.ko.md) · [재생성 방법](pipeline/)
 
 | 지피짱 · Gipi | 잼짱 · Gemini | 클로짱 · Claude |
 |:---:|:---:|:---:|
-| ![지피짱](models/Gipi/portrait.png) | ![잼짱](models/Gemini/portrait.png) | ![클로짱](models/Claude/portrait.png) |
-| [모델 폴더](models/Gipi) · 66,875 정점 | [모델 폴더](models/Gemini) · 73,094 정점 | [모델 폴더](models/Claude) · 82,661 정점 |
+| ![지피짱 낮 바](docs/r4/compare/bar-Gipi-0.png) | ![잼짱 낮 바](docs/r4/compare/bar-Gemini-0.png) | ![클로짱 낮 바](docs/r4/compare/bar-Claude-0.png) |
+| [모델 폴더](models/Gipi/) · [머리](inputs/tripo/Gipi/head/) · [몸체](inputs/tripo/Gipi/body/) | [모델 폴더](models/Gemini/) · [머리](inputs/tripo/Gemini/head/) · [몸체](inputs/tripo/Gemini/body/) | [모델 폴더](models/Claude/) · [머리](inputs/tripo/Claude/head/) · [몸체](inputs/tripo/Claude/body/) |
 
-## 모델 사용
+## 모델 열기
 
-저장소를 ZIP으로 내려받아 풀거나 Git으로 복제하세요. 각 캐릭터의 폴더 안에서 PMX와 PNG를 함께 유지하고, PMX 2.0 호환 뷰어에서 엽니다. 기본 복장은 산타 유니폼입니다. 성인 캐릭터의 의상 전환용 대체 표면이 포함되어 있습니다.
+ZIP을 풀고 `models`에서 원하는 캐릭터의 **폴더 전체**를 복사하세요. PMX와 PNG는 같은 폴더에 있어야 합니다. 기본 복장은 산타 유니폼이며 성인 캐릭터의 의상 전환용 대체 표면이 포함되어 있습니다.
 
-- 모델당 본 218개, 강체 149개, 물리 조인트 132개를 사용합니다. 렌더러에서 물리를 켜고 먼저 중립 자세와 중력을 확인하세요.
-- 눈 감기, 웃음, 모음 등 16개 모프가 있습니다. 발화용 그룹 모프 `BarSpeechA`는 `あ`를 참조합니다. 둘을 동시에 최대로 적용하면 입이 과하게 벌어질 수 있습니다.
-- 머리카락 10개, 가슴 2개, 치마 120개가 동적 강체입니다. 이 중 36개가 손바닥으로 잡을 수 있는 모드입니다. 터치 입력과 손바닥 표시는 호환되는 게임 엔진에서 처리합니다.
-- [제작 과정과 시행착오](docs/production.ko.md) · [터치 시험과 제한](docs/touch.ko.md) · [PMX 변환 및 검사](pipeline/README.md)
+| PMX 파일 | 정점 | 삼각형 | 재질 | 1K 텍스처 |
+|---|---:|---:|---:|---:|
+| [Gipi.pmx](models/Gipi/Gipi.pmx) | 68,898 | 125,565 | 53 | 15 |
+| [Gemini.pmx](models/Gemini/Gemini.pmx) | 73,987 | 127,386 | 53 | 16 |
+| [Claude.pmx](models/Claude/Claude.pmx) | 83,823 | 146,763 | 51 | 15 |
 
-## 파일 검사
+R4는 착용 시 앞판과 옆선이 몸을 받치도록 조정하고, 목 아래 피부의 UV를 분리해 쇄골과 중앙 음영을 정리했습니다. [이전 호환판](https://github.com/gpgpchan-svg/santa-trio-pmx/tree/2b4c143491a184c6bc4cf207eee375664947014d)에서 교체한다면 캐릭터별 PMX와 `Folded.png`, 새 `Yoke.png`를 함께 적용하세요. 오프라인 비교는 내려받은 폴더에서 `docs/r4/compare/index.html`을 엽니다.
 
-루트에서 Python 3.12 표준 라이브러리만으로 검사할 수 있습니다. 최종 모델 세 개, 참조 텍스처 43개, 초상화 세 개의 무결성을 확인합니다.
+- 모델마다 본 218개, 모프 16개, 강체 149개, 조인트 132개가 있습니다. 물리를 켠 뒤 기본 자세와 중력 방향을 확인하세요.
+- 발화용 그룹 모프 `BarSpeechA`는 `あ`를 참조합니다. 둘을 동시에 최대로 적용하면 입이 과하게 벌어질 수 있습니다.
+- 헤어 10개, 가슴 2개, 치마 120개가 동적 강체입니다. 이 중 36개를 잡기 입력에 맞췄습니다. 손바닥 표시와 접촉 입력은 [호환되는 엔진](docs/touch.ko.md)에서 처리합니다.
+- 토킹바의 격리된 게임 빌드에서 세 명의 착용 상태와 물리 초기화를 확인했습니다. [검증 범위와 남은 과제](docs/r4/#토킹바의-낮-장면)에 촬영 환경과 각 상태별 검사 내용을 기록했습니다.
+
+## 원화에서 PMX까지
+
+1. [Tripo 입력](inputs/tripo/)은 캐릭터마다 머리 네 장과 몸체 네 장입니다. 각각 정면, 화면 왼쪽을 보는 측면, 후면, 화면 오른쪽을 보는 측면 순입니다. [작업 설정](inputs/tripo/manifest.json)과 [수치 검사](inputs/tripo/measurements.json)를 함께 제공합니다.
+2. Smart Mesh P2로 얻은 형상을 [조립 메시와 고정 UV 자료](source/)로 정리했습니다. 서비스 추론 결과는 실행마다 달라질 수 있어 조립된 형상을 보존했습니다.
+3. [제작 기록](docs/production.ko.md)에 얼굴 비율, 목과 헤어 접합, 관절과 착석, 물리, 재작업 원인을 담았습니다. [R4 기록](docs/r4/)에는 옷의 단면 변화와 어깨 본 대비 쇄골 높이가 있습니다.
+
+## 무결성 검사와 재생성
+
+모델만 확인할 때는 저장소 루트에서 Python 3.12 표준 라이브러리로 실행할 수 있습니다. PMX 3개, 참조 텍스처 46개와 초상화 3개를 [배포 목록](models.sha256)과 대조합니다.
 
 ```sh
 python pipeline/verify.py
 ```
 
-## 조립 메시부터 재생성
-
-독립된 사본에서 진행하세요. Linux x86-64, Python 3.12, Node.js 24, GCC, Bash, GNU coreutils 기준입니다. Python 패키지와 pngjs 설치 후 재생성에는 외부 서비스, API 키 또는 유료 크레딧이 필요하지 않습니다.
+전체 빌드는 새 작업 사본에서 진행하세요. Linux x86-64, Python 3.12, Node.js 24, GCC, Bash, GNU coreutils 기준입니다.
 
 ```sh
 python -m venv .venv
@@ -36,12 +50,8 @@ npm install --ignore-scripts --no-audit --no-fund
 bash rebuild.sh
 ```
 
-1. `source/santa-trio` 아래에 고정된 메시와 재질 맵, 본과 웨이트 정의가 있습니다. 세 캐릭터의 머리와 몸체 조립 결과를 출발점으로 삼습니다.
-2. `source/santa-restored`에서 눈과 입, 헤어, 의상, 관절과 치마를 구성하고 중간 PMX 3개와 텍스처 43개를 만듭니다. 고정된 헤어 UV 차트와 텍스처 일부를 재사용합니다.
-3. `pipeline/build.py`가 최종 인물명과 발화 모프, 접촉용 물리 설정을 반영하고 기존 초상화를 복사합니다. `rebuilt-models/`의 49개 파일을 배포본과 대조합니다. 이미 출력 폴더가 있으면 중단합니다.
-
-버전과 플랫폼에 따른 부동소수점 계산이나 PNG 압축 차이도 해시 불일치로 잡힙니다. 스크립트는 이 세 모델의 입력과 버전을 대상으로 합니다. 원화 생성, 외부 서비스의 초기 메시 추론, 게임 서버, 방 입장 기능과 게임의 추가 실시간 자세 보정은 재생성 범위에서 제외했습니다.
+원화 24장 검사 → 조립 결과 46개 → 터치 호환판 49개 → R4 결과 52개 순으로 검사합니다. `rebuilt-models/`에 최종 파일을, `rebuilt-qa/`에 측정 보고서를 씁니다. 의존성을 설치한 뒤에는 외부 서비스, 계정과 크레딧 없이 재생성할 수 있습니다. 원화 생성, Tripo 추론, 게임 서버와 게임 전용 자세 보정은 빌드 범위에서 제외합니다.
 
 ## 사용 및 출처
 
-초기 형상 제작에는 Tripo를 이용했습니다. 조립과 리깅, 표면 보정, PMX 출력은 이 저장소의 모델별 스크립트를 사용합니다. 캐릭터 및 장식에 사용된 각 상표는 해당 권리자에게 귀속됩니다. 공개 저장소에 게시하는 것만으로 별도의 재배포·상업 이용 허락이 부여되지는 않습니다.
+초기 3D 형상 제작에는 Tripo를 이용했습니다. 조립과 리깅, 표면 보정, PMX 출력에는 모델별 스크립트를 사용합니다. 캐릭터 및 장식에 사용된 각 상표는 해당 권리자에게 귀속됩니다. 공개 게시만으로 별도의 재배포·상업 이용 허락이 부여되지는 않습니다.
