@@ -17,8 +17,8 @@ def sha256(blob):
     return hashlib.sha256(blob).hexdigest()
 
 
-def manifest(baseline=False):
-    name = "source/BASELINE.sha256" if baseline else "models.sha256"
+def manifest(baseline=False, *, r4=False):
+    name = "source/BASELINE.sha256" if baseline else ("source/R4.sha256" if r4 else "models.sha256")
     lines = (HERE.parent / name).read_text(encoding="utf-8").splitlines()
     hashes = {path.removeprefix("./"): digest for digest, path in (s.split("  ", 1) for s in lines)}
     check(len(lines) == len(hashes) == (49 if baseline else 52), "Invalid release manifest")
@@ -59,11 +59,11 @@ def png(data, portrait):
     check(max(raw[::stride]) <= 4, "Invalid PNG row filter")
 
 
-def validate_actor(actor, files, hashes):
+def validate_actor(actor, files, hashes, *, current=False):
     pmx_file = actor + ".pmx"
     check(pmx_file in files, f"Missing {pmx_file}")
     model = Model(files[pmx_file])
-    model.check_release(actor)
+    model.check_release(actor, current=current)
     check(set(files) == {pmx_file, "portrait.png", *model.textures},
           f"{actor} has missing or extra model files")
     for name, data in files.items():
@@ -81,8 +81,8 @@ def validate_actor(actor, files, hashes):
     return model
 
 
-def verify(root, baseline=False):
-    hashes = manifest(baseline)
+def verify(root, baseline=False, *, r4=False):
+    hashes = manifest(baseline, r4=r4)
     for actor in MODELS.values():
         folder = root / actor
         check(folder.is_dir() and not folder.is_symlink(), f"Missing model directory {actor}")
@@ -91,7 +91,7 @@ def verify(root, baseline=False):
             check(p.is_file() and not p.is_symlink() and p.stat().st_size <= 16*1024*1024,
                   f"Unexpected directory, link or oversized file in {actor}")
             files[p.name] = p.read_bytes()
-        validate_actor(actor, files, hashes)
+        validate_actor(actor, files, hashes, current=not (baseline or r4))
     print(f"PASS  {len(hashes)} files")
 
 

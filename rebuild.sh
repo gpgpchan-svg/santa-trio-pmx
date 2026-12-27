@@ -15,5 +15,5 @@ bash source/santa-restored/run.sh
 python pipeline/build.py source/santa-restored/output --output rebuilt-base
 (cd rebuilt-base && sha256sum --quiet -c ../source/BASELINE.sha256)
 python pipeline/refit.py rebuilt-base --output rebuilt-models --reports rebuilt-qa
-(cd rebuilt-models && sha256sum --quiet -c ../models.sha256)
+(cd rebuilt-models && sha256sum --quiet -c ../source/R4.sha256)
 echo 'All 52 published R4 assets match.'

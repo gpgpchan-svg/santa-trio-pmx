@@ -34,7 +34,7 @@ def main():
         dst.mkdir(parents=True, exist_ok=False)
         for who in MODELS.values():
             print(who, fit.build(who, src, dst), "vertices")
-    verify(dst)
+    verify(dst, r4=True)
     structure = {who: check.check(who, src, dst) for who in MODELS.values()}
     heights = {who: clavicle.measure(who, dst) for who in MODELS.values()}
     qa.mkdir(parents=True, exist_ok=False)

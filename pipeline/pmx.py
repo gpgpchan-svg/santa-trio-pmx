@@ -277,17 +277,21 @@ class Model:
               "Dynamic body with no joint")
         check(r.pos == len(data), "Unexpected trailing PMX content")
 
-    def check_release(self, actor):
+    def check_release(self, actor, *, current=False):
         check(self.names == ["Singularity " + actor]*2, "Unexpected PMX model name")
         check(len(self.morphs) == 16 and self.morphs[-1] == ALIAS, "Missing speech alias")
-        check(len(self.bones) == 218 and len(self.bodies) == 149 and self.joints == 132,
+        check(len(self.bones) == (245 if current else 218) and len(self.bodies) == 149 and self.joints == 132,
               "Unexpected rig counts")
+        if current:
+            helpers = {side + joint + end for side in "左右"
+                       for joint in ("Elbow", "Knee") for end in ("_F", "_B")}
+            check((helpers | {"上半身1"}).issubset(self.bones), "Missing R5 helper")
         check(sum(b.name.startswith("Skirt_") for b in self.bodies) == 120,
               "Unexpected skirt body count")
         touched, centers = Counter(), set()
         originals = {v: k for k, v in SKIRT.items()}
         for b in self.bodies:
-            area = region(b.name)
+            area = "skirt" if current and b.name.startswith("Skirt_") else region(b.name)
             check(b.group != 14, "Touch group is occupied")
             if not area:
                 check(b.mode != 1, "Unexpected grab target")
@@ -301,5 +305,7 @@ class Model:
             if area == "skirt":
                 centers.add(b.center)
             touched[area] += 1
-        check(touched == {"hair": 10, "chest": 2, "skirt": 24} and len(centers) == 24,
+        # Several front rows share centres. All 30 x 4 bindings now respond.
+        check(touched == {"hair": 10, "chest": 2, "skirt": 120 if current else 24}
+              and len(centers) == (88 if current else 24),
               "Invalid touch target layout")
