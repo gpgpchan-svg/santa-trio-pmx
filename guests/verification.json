@@ -1,16 +1,16 @@
 {
   "mannequin": {
-    "vertices": 7882,
-    "triangles": 8915,
-    "pmxBytes": 395130,
+    "vertices": 7925,
+    "triangles": 8978,
+    "pmxBytes": 397387,
     "bones": 73,
     "bonesIdentical": true,
     "boneSHA256": "f6f8f6d82e789c10ed937ec82a44f4c186c8c8bc028fe11cf313a200c3c7f51e",
-    "weightMaxSumError": 4.470348358154297e-08,
+    "weightMaxSumError": 4.284083843231201e-08,
     "positiveBones": 64,
     "weightTypes": {
-      "0": 4554,
-      "1": 1935,
+      "0": 4548,
+      "1": 1984,
       "2": 1393
     },
     "unweighted": 0,
@@ -37,7 +37,7 @@
         "Body",
         0,
         1,
-        5389
+        5452
       ]
     ],
     "height": 22.210105895996094,
@@ -65,9 +65,23 @@
     ],
     "headHeight": 3.6001058959960908,
     "bodyHeight": 19.1,
-    "uvCoverageEstimate": 0.7590693831443787,
-    "uvCharts": 413,
-    "uvSeamCopies": 3384,
+    "uvCharts": 414,
+    "uvSeamCopies": 3411,
+    "neckBridge": {
+      "headEdges": 29,
+      "bodyEdges": 12,
+      "removedCapFaces": 58,
+      "addedFaces": 121,
+      "uvRect": [
+        851,
+        0,
+        60,
+        16
+      ],
+      "patchOpenEdges": 0,
+      "seamWeightMismatch": 0
+    },
+    "preJoinUvCoverageEstimate": 0.7590693831443787,
     "skippedUV": 0,
     "bounds": [
       [
@@ -123,8 +137,8 @@
         ]
       ]
     ],
-    "textureBytes": 502930,
-    "totalBytes": 898060,
+    "textureBytes": 502202,
+    "totalBytes": 899589,
     "textureSize": [
       1024,
       1024
@@ -133,14 +147,14 @@
     "name": "샘 올트먼",
     "headSimilarityError": 9.528585487220133e-07,
     "neckCentralMinOpaquePixels": {
-      "head": 143,
-      "quarter": 155,
-      "side": 124
+      "head": 153,
+      "quarter": 156,
+      "side": 126
     },
-    "GLBbytes": 811140,
-    "hashPMX": "795627d70394844084ceff826e6f3097cf2769ace8ea191c2af3b31fda8848a9",
-    "hashPNG": "e8b8512b8d30d1218ccf1a58b5ffe3e99a5c3386f9d9f76f42e21884b53319bd",
-    "hashGLB": "eb014ba4bb89f93321eae21d174012de3cc29c178637169192a188b345cd311c",
+    "GLBbytes": 812164,
+    "hashPMX": "80f6826cc65cb060407728b1737dcd04fdd55079890772202af15d3896cfd9a1",
+    "hashPNG": "42be88352c4e51077deb50c283b791f74bfd12615f361dcd475f0281936a1d2b",
+    "hashGLB": "6f82e7aeada43c6150fba5bdf6ca78c646392fcd6fbfe31463bda0851ffd1042",
     "engine": {
       "entry": "/guest-mannequin/body.pmx",
       "loader": "Babylon-MMD RegisterPmxLoader",
@@ -157,12 +171,12 @@
       "vertices": [
         0,
         3373,
-        4509
+        4552
       ],
       "triangles": [
         0,
         3526,
-        5389
+        5452
       ],
       "textures": [
         {
@@ -184,17 +198,17 @@
     }
   },
   "gold-sweep": {
-    "vertices": 7631,
-    "triangles": 8673,
-    "pmxBytes": 385062,
+    "vertices": 7624,
+    "triangles": 8671,
+    "pmxBytes": 384924,
     "bones": 73,
     "bonesIdentical": true,
     "boneSHA256": "f6f8f6d82e789c10ed937ec82a44f4c186c8c8bc028fe11cf313a200c3c7f51e",
-    "weightMaxSumError": 4.1443854570388794e-08,
+    "weightMaxSumError": 4.0978193283081055e-08,
     "positiveBones": 65,
     "weightTypes": {
-      "0": 4251,
-      "1": 1940,
+      "0": 4216,
+      "1": 1968,
       "2": 1440
     },
     "unweighted": 0,
@@ -221,7 +235,7 @@
         "Body",
         0,
         1,
-        5431
+        5429
       ]
     ],
     "height": 22.20400047302246,
@@ -249,9 +263,23 @@
     ],
     "headHeight": 3.594000473022458,
     "bodyHeight": 19.1,
-    "uvCoverageEstimate": 0.741595983505249,
-    "uvCharts": 396,
-    "uvSeamCopies": 3206,
+    "uvCharts": 397,
+    "uvSeamCopies": 3212,
+    "neckBridge": {
+      "headEdges": 22,
+      "bodyEdges": 16,
+      "removedCapFaces": 80,
+      "addedFaces": 78,
+      "uvRect": [
+        554,
+        277,
+        16,
+        60
+      ],
+      "patchOpenEdges": 0,
+      "seamWeightMismatch": 0
+    },
+    "preJoinUvCoverageEstimate": 0.741595983505249,
     "skippedUV": 0,
     "bounds": [
       [
@@ -307,8 +335,8 @@
         ]
       ]
     ],
-    "textureBytes": 485026,
-    "totalBytes": 870088,
+    "textureBytes": 483751,
+    "totalBytes": 868675,
     "textureSize": [
       1024,
       1024
@@ -317,14 +345,14 @@
     "name": "도널드 트럼프",
     "headSimilarityError": 9.546838419264259e-07,
     "neckCentralMinOpaquePixels": {
-      "head": 148,
-      "quarter": 159,
-      "side": 149
+      "head": 157,
+      "quarter": 173,
+      "side": 153
     },
-    "GLBbytes": 783792,
-    "hashPMX": "e7364b27e34b6653872db1b178116ebe98b429b04cbbbe3ecd720578a90f8ea1",
-    "hashPNG": "a08280d9e08a73cc3a6925a85d04bcf87be79669c300b8db13f0ba244a046418",
-    "hashGLB": "1c3fc794f1b36277af7294c947a9287a5f4a3db31a5fcee857a59afa8d9d7d72",
+    "GLBbytes": 782284,
+    "hashPMX": "4da2ca221b0f9747c5afbb3a187fbef92f066a7155136c97e8cb6d8adb040b08",
+    "hashPNG": "6d2c7c2ba327e809c62474c448207f67f19eba96719e2e04c7c38826747715a7",
+    "hashGLB": "d528e2762a82b8eeed5e781f70ff314e3aed07313b26aefe77494511bcaae1d5",
     "engine": {
       "entry": "/guest-gold-sweep/body.pmx",
       "loader": "Babylon-MMD RegisterPmxLoader",
@@ -341,12 +369,12 @@
       "vertices": [
         0,
         3029,
-        4602
+        4595
       ],
       "triangles": [
         0,
         3242,
-        5431
+        5429
       ],
       "textures": [
         {
@@ -369,17 +397,17 @@
   },
   "silver-suit": {
     "vertices": 7363,
-    "triangles": 8932,
-    "pmxBytes": 382062,
+    "triangles": 8957,
+    "pmxBytes": 382285,
     "bones": 73,
     "bonesIdentical": true,
     "boneSHA256": "f6f8f6d82e789c10ed937ec82a44f4c186c8c8bc028fe11cf313a200c3c7f51e",
-    "weightMaxSumError": 4.284083843231201e-08,
+    "weightMaxSumError": 4.0978193283081055e-08,
     "positiveBones": 65,
     "weightTypes": {
-      "0": 3625,
-      "1": 2024,
-      "2": 1714
+      "0": 3602,
+      "1": 2050,
+      "2": 1711
     },
     "unweighted": 0,
     "armDegrees": -4.6049,
@@ -405,7 +433,7 @@
         "Body",
         0,
         1,
-        5317
+        5342
       ]
     ],
     "height": 22.20400047302246,
@@ -433,9 +461,23 @@
     ],
     "headHeight": 3.594000473022458,
     "bodyHeight": 19.1,
-    "uvCoverageEstimate": 0.7649155259132385,
-    "uvCharts": 327,
-    "uvSeamCopies": 2840,
+    "uvCharts": 328,
+    "uvSeamCopies": 2836,
+    "neckBridge": {
+      "headEdges": 15,
+      "bodyEdges": 16,
+      "removedCapFaces": 46,
+      "addedFaces": 71,
+      "uvRect": [
+        398,
+        280,
+        60,
+        16
+      ],
+      "patchOpenEdges": 0,
+      "seamWeightMismatch": 0
+    },
+    "preJoinUvCoverageEstimate": 0.7649155259132385,
     "skippedUV": 0,
     "bounds": [
       [
@@ -491,8 +533,8 @@
         ]
       ]
     ],
-    "textureBytes": 479004,
-    "totalBytes": 861066,
+    "textureBytes": 477415,
+    "totalBytes": 859700,
     "textureSize": [
       1024,
       1024
@@ -501,14 +543,14 @@
     "name": "빌 클린턴",
     "headSimilarityError": 9.545281343473366e-07,
     "neckCentralMinOpaquePixels": {
-      "head": 142,
-      "quarter": 161,
-      "side": 143
+      "head": 121,
+      "quarter": 156,
+      "side": 141
     },
-    "GLBbytes": 770748,
-    "hashPMX": "7559a51de56243749db284cb40e43a29ee605881feb546a5065cb49f1bb1bcc1",
-    "hashPNG": "72b661c6e43285ebedad80cd00efb9b91281007b6a1370adbe0e61840759f6bf",
-    "hashGLB": "76f2390fb00a3a431b5d963ff3d25588a2e6403f346232361937535a299ae79f",
+    "GLBbytes": 769308,
+    "hashPMX": "ce81595fcb0ea9316ca0251a1a9bbc9e5a5220787f5aa375104da6a2d5813c09",
+    "hashPNG": "238f62a5c49b3e430399cfd58afdf176374fa6f208cb314bacca5411129a74b3",
+    "hashGLB": "b91023a6a5c449c9286ab17005ca0de868e281c7a89619c59c42f6c936eba8b9",
     "engine": {
       "entry": "/guest-silver-suit/body.pmx",
       "loader": "Babylon-MMD RegisterPmxLoader",
@@ -530,7 +572,7 @@
       "triangles": [
         0,
         3615,
-        5317
+        5342
       ],
       "textures": [
         {
@@ -552,18 +594,18 @@
     }
   },
   "round-glasses": {
-    "vertices": 8343,
-    "triangles": 8852,
-    "pmxBytes": 414756,
+    "vertices": 8368,
+    "triangles": 8887,
+    "pmxBytes": 416015,
     "bones": 73,
     "bonesIdentical": true,
     "boneSHA256": "f6f8f6d82e789c10ed937ec82a44f4c186c8c8bc028fe11cf313a200c3c7f51e",
-    "weightMaxSumError": 4.470348358154297e-08,
+    "weightMaxSumError": 4.394678398966789e-08,
     "positiveBones": 65,
     "weightTypes": {
-      "0": 4745,
-      "1": 2125,
-      "2": 1473
+      "0": 4739,
+      "1": 2160,
+      "2": 1469
     },
     "unweighted": 0,
     "armDegrees": 5.9604,
@@ -589,7 +631,7 @@
         "Body",
         0,
         1,
-        5408
+        5443
       ]
     ],
     "height": 22.137001037597656,
@@ -617,9 +659,23 @@
     ],
     "headHeight": 3.5270010375976533,
     "bodyHeight": 19.1,
-    "uvCoverageEstimate": 0.7822574973106384,
-    "uvCharts": 534,
-    "uvSeamCopies": 3813,
+    "uvCharts": 535,
+    "uvSeamCopies": 3831,
+    "neckBridge": {
+      "headEdges": 19,
+      "bodyEdges": 12,
+      "removedCapFaces": 36,
+      "addedFaces": 71,
+      "uvRect": [
+        956,
+        368,
+        16,
+        60
+      ],
+      "patchOpenEdges": 0,
+      "seamWeightMismatch": 0
+    },
+    "preJoinUvCoverageEstimate": 0.7822574973106384,
     "skippedUV": 0,
     "bounds": [
       [
@@ -675,8 +731,8 @@
         ]
       ]
     ],
-    "textureBytes": 517926,
-    "totalBytes": 932682,
+    "textureBytes": 512582,
+    "totalBytes": 928597,
     "textureSize": [
       1024,
       1024
@@ -686,13 +742,13 @@
     "headSimilarityError": 9.547673170056583e-07,
     "neckCentralMinOpaquePixels": {
       "head": 140,
-      "quarter": 159,
-      "side": 155
+      "quarter": 157,
+      "side": 157
     },
-    "GLBbytes": 840504,
-    "hashPMX": "756030cd37022a15c9d09e983f67218ef0c31d2ab123c3f9111162a706f08202",
-    "hashPNG": "23ac861c14020d37937d53ca0923f9d5185b2ba6f04ae061ae050f0beccaecf9",
-    "hashGLB": "2387853d746727fada511cffcab57a35f35f339621040382b83328d3dc277d04",
+    "GLBbytes": 836172,
+    "hashPMX": "e0572ea64e679ef2c60804c84d3f94338c5cae81c8ef0a7627dbe64e3bb28b80",
+    "hashPNG": "32cfd1b07e63f84e300af2fbf4732e5d67691a98498ddcace128bea062277979",
+    "hashGLB": "42e39676028bc22fb8706a241bc4aa0ec4aa05925371d891b0d798fadbfc8b6b",
     "engine": {
       "entry": "/guest-round-glasses/body.pmx",
       "loader": "Babylon-MMD RegisterPmxLoader",
@@ -709,12 +765,12 @@
       "vertices": [
         0,
         3633,
-        4710
+        4735
       ],
       "triangles": [
         0,
         3444,
-        5408
+        5443
       ],
       "textures": [
         {
@@ -736,18 +792,18 @@
     }
   },
   "black-jacket": {
-    "vertices": 7945,
-    "triangles": 8770,
-    "pmxBytes": 397671,
+    "vertices": 7949,
+    "triangles": 8781,
+    "pmxBytes": 397978,
     "bones": 73,
     "bonesIdentical": true,
     "boneSHA256": "f6f8f6d82e789c10ed937ec82a44f4c186c8c8bc028fe11cf313a200c3c7f51e",
     "weightMaxSumError": 4.470348358154297e-08,
     "positiveBones": 65,
     "weightTypes": {
-      "0": 4234,
-      "1": 2383,
-      "2": 1328
+      "0": 4209,
+      "1": 2416,
+      "2": 1324
     },
     "unweighted": 0,
     "armDegrees": 7.4312,
@@ -773,7 +829,7 @@
         "Body",
         0,
         1,
-        5345
+        5356
       ]
     ],
     "height": 22.137001037597656,
@@ -801,9 +857,23 @@
     ],
     "headHeight": 3.5270010375976533,
     "bodyHeight": 19.1,
-    "uvCoverageEstimate": 0.7458502054214478,
-    "uvCharts": 424,
-    "uvSeamCopies": 3515,
+    "uvCharts": 425,
+    "uvSeamCopies": 3524,
+    "neckBridge": {
+      "headEdges": 19,
+      "bodyEdges": 12,
+      "removedCapFaces": 60,
+      "addedFaces": 71,
+      "uvRect": [
+        560,
+        121,
+        60,
+        16
+      ],
+      "patchOpenEdges": 0,
+      "seamWeightMismatch": 0
+    },
+    "preJoinUvCoverageEstimate": 0.7458502054214478,
     "skippedUV": 0,
     "bounds": [
       [
@@ -859,8 +929,8 @@
         ]
       ]
     ],
-    "textureBytes": 534123,
-    "totalBytes": 931794,
+    "textureBytes": 538318,
+    "totalBytes": 936296,
     "textureSize": [
       1024,
       1024
@@ -869,14 +939,14 @@
     "name": "일론 머스크",
     "headSimilarityError": 9.538066021064804e-07,
     "neckCentralMinOpaquePixels": {
-      "head": 135,
-      "quarter": 148,
-      "side": 119
+      "head": 150,
+      "quarter": 152,
+      "side": 121
     },
-    "GLBbytes": 843468,
-    "hashPMX": "c4b4ebb163480165bde313faf04cf26d3d92dbb3703d28a1ea2d06395a0698ad",
-    "hashPNG": "e715c6e2fd1d989e5aeb7fd1cb171bb627ab3947fbe214d44c11b9dd753af66a",
-    "hashGLB": "bdab758edffaf61bad278512406ce1c8ea1c64b62d1970cbd8a30884aaad5474",
+    "GLBbytes": 847856,
+    "hashPMX": "8026667488d7747c2b103d19a1d5bcfaaf9b6d5d7be0876b6a10771ab4168ec0",
+    "hashPNG": "3f54ab6b2ff3ce5643809365aa38a7919d16ef109a9193fbba6680cf61d6af48",
+    "hashGLB": "1f53a0f8f7945c1bec9912285afedd438e575fcfd36ae698c0dac88df5384498",
     "engine": {
       "entry": "/guest-black-jacket/body.pmx",
       "loader": "Babylon-MMD RegisterPmxLoader",
@@ -893,12 +963,12 @@
       "vertices": [
         0,
         3068,
-        4877
+        4881
       ],
       "triangles": [
         0,
         3425,
-        5345
+        5356
       ],
       "textures": [
         {

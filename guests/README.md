@@ -1,6 +1,6 @@
 # 토킹바 남성 손님 5인
 
-**[PMX 5종 다운로드 · ZIP 3.69 MB](https://raw.githubusercontent.com/gpgpchan-svg/santa-trio-pmx/main/guests/TalkingBar-5-PMX-1K.zip)** · [옆얼굴과 목](preview/profiles.png) · [상반신과 뒷모습](preview/back.png) · [머리와 몸 원화](preview/refs.png)
+**[PMX 5종 다운로드 · ZIP 3.69 MB](https://raw.githubusercontent.com/gpgpchan-svg/santa-trio-pmx/main/guests/TalkingBar-5-PMX-1K.zip)** · [목 보정 전후](preview/neck.png) · [옆얼굴과 목](preview/profiles.png) · [상반신과 뒷모습](preview/back.png) · [머리와 몸 원화](preview/refs.png)
 
 ![Babylon-MMD에서 연 5명의 정면과 전신](preview/cast.png)
 
@@ -8,18 +8,26 @@
 
 | 캐릭터 | ZIP 폴더와 PMX 링크 | 정점 | 삼각형 | PMX + PNG | 목 혼합 정점 |
 |---|---|---:|---:|---:|---:|
-| 샘 올트먼 | [guest-mannequin](build/mannequin/) | 7,882 | 8,915 | 898,060 B | 165 |
-| 도널드 트럼프 | [guest-gold-sweep](build/gold-sweep/) | 7,631 | 8,673 | 870,088 B | 122 |
-| 빌 클린턴 | [guest-silver-suit](build/silver-suit/) | 7,363 | 8,932 | 861,066 B | 158 |
-| 빌 게이츠 | [guest-round-glasses](build/round-glasses/) | 8,343 | 8,852 | 932,682 B | 99 |
-| 일론 머스크 | [guest-black-jacket](build/black-jacket/) | 7,945 | 8,770 | 931,794 B | 84 |
+| 샘 올트먼 | [guest-mannequin](build/mannequin/) | 7,925 | 8,978 | 899,589 B | 214 |
+| 도널드 트럼프 | [guest-gold-sweep](build/gold-sweep/) | 7,624 | 8,671 | 868,675 B | 150 |
+| 빌 클린턴 | [guest-silver-suit](build/silver-suit/) | 7,363 | 8,957 | 859,700 B | 181 |
+| 빌 게이츠 | [guest-round-glasses](build/round-glasses/) | 8,368 | 8,887 | 928,597 B | 130 |
+| 일론 머스크 | [guest-black-jacket](build/black-jacket/) | 7,949 | 8,781 | 936,296 B | 113 |
 
 ## 제작과 리깅
 
 1. [전신 원화 5장](art/)을 기준으로 [머리와 몸의 사방 시트 10장](sheets/)을 마련했습니다. 각 시트를 정면, 좌측, 후면, 우측으로 분할한 [40장](inputs/)을 Tripo Smart Mesh P1 Fast에 사용했습니다. [manifest.json](manifest.json)에 분할 좌표와 SHA-256이 있습니다.
-2. 머리 3,500면, 몸 5,500면을 목표로 따로 만든 [원본 GLB 10개](raw/)를 보존했습니다. [build.py](build.py)에서 머리는 균일 확대와 이동만 적용합니다. 몸은 어깨 기준으로 소매 각도를 맞추고 목 끝을 머리 안으로 넣습니다. 두 메시를 목에서 용접하지 않고 한 PMX 안에서 Head와 Body 재질로 구분했습니다.
+2. 머리 3,500면, 몸 5,500면을 목표로 따로 만든 [원본 GLB 10개](raw/)를 보존했습니다. [build.py](build.py)에서 머리는 균일 확대와 이동만 적용합니다. 몸은 어깨 기준으로 소매 각도를 맞췄습니다. [neck.py](neck.py)에서 목 윗면을 제거하고 옷깃 위의 테두리와 머리의 열린 경계 사이에 71~121개의 삼각형을 연결했습니다. 한 PMX에 Head와 Body 재질을 유지하고 UV 경계에서 나뉜 정점은 좌표와 법선, 웨이트를 일치시켰습니다.
 3. 골격은 [젠슨](../models/Jensen/)과 동일한 본 73개입니다. 원래 슬롯의 표면에서 삼각형 보간으로 얻은 몸 웨이트를 [bindings](bindings/)에 저장했습니다. 머리 정점은 頭 본에 100% 연결하고 목 윗부분은 首와 頭의 웨이트를 섞었습니다. 표의 마지막 열은 양쪽 가중치가 각각 0.001을 넘는 몸 정점 수입니다.
 4. [bake.cjs](bake.cjs)로 각 파트의 변형 전 좌표에서 색상을 투영했습니다. [컬러 GLB](colored/)는 정적 확인용입니다. 본과 웨이트가 있는 파일은 [PMX](build/)입니다.
+
+## 목 연결부 보정
+
+![옆모습의 턱과 목 연결 전후](preview/neck.png)
+
+[초기 합본](https://github.com/gpgpchan-svg/santa-trio-pmx/tree/e3c28c3db7044a8d433bf0ce1a9d5b16fc044790/guests)은 머리 밑의 열린 가장자리와 몸의 막힌 목 끝이 겹치면서 옆에서 단차가 보였습니다. 새 연결부는 기존 UV의 빈 공간을 이용합니다. 윗부분은 해당 머리의 턱 밑 원화 색에서, 아래는 옷깃 표면 색에서 이어집니다. 원래 머리 정점과 UV 좌표는 유지했습니다.
+
+검사 시 UV 경계에서 중복된 좌표를 합쳐 새 삼각형의 모든 변이 서로 반대 방향으로 정확히 한 번씩 짝을 이루는지 확인합니다. 경계 웨이트 불일치, 연결부의 열린 변, 정점 법선과 반대 방향을 향한 연결 삼각형은 각각 0개입니다. 이 검사는 새 목 연결부에 한정합니다.
 
 ## 검증 범위
 

@@ -10,6 +10,31 @@ ROOT = Path(__file__).resolve().parent
 IDS = ('mannequin', 'gold-sweep', 'silver-suit', 'round-glasses', 'black-jacket')
 
 
+def audit_join(a, added):
+    # PMX stores UV seams as duplicate vertices. Both ends must agree after skinning.
+    p, first, inv = np.unique(a['p'], axis=0, return_index=True, return_inverse=True)
+    f = inv[a['f']]
+    patch = f[-added:]
+    directed = np.concatenate([f[:, [0,1]], f[:, [1,2]], f[:, [2,0]]])
+    from collections import Counter
+    count = Counter(map(tuple, directed.tolist()))
+    for tri in patch:
+        for u, v in zip(tri, np.roll(tri, -1)):
+            assert u != v and count[u, v] == count[v, u] == 1, 'unpaired neck edge'
+    touched = np.where(np.isin(inv, np.unique(patch)))[0]
+    err = np.max(abs(a['weights'][touched] - a['weights'][first[inv[touched]]]))
+    assert err < 1e-7, 'neck split weights'
+    assert np.allclose(a['attr'][touched,:3], a['attr'][first[inv[touched]],:3], atol=1e-6)
+    h = np.unique(f[:a['materials'][0][-1]])
+    b = np.unique(f[a['materials'][0][-1]:-added])
+    assert len(np.intersect1d(h, patch)) > 8 and len(np.intersect1d(b, patch)) > 8
+    u,v,w = p[patch].transpose(1,0,2)
+    normals = np.cross(v-u,w-u)
+    vertex_normals = a['attr'][a['f'][-added:],:3].mean(axis=1)
+    assert np.all((normals * vertex_normals).sum(1)>0), 'inward neck triangle'
+    return dict(patchOpenEdges=0, seamWeightMismatch=float(err))
+
+
 def check(key, base, report, archive):
     folder = ROOT / 'build' / key
     pmx = (folder / 'body.pmx').read_bytes()
@@ -20,6 +45,8 @@ def check(key, base, report, archive):
     assert png[:8] == b'\x89PNG\r\n\x1a\n' and png[16:24] == (1024).to_bytes(4, 'big') * 2
     assert len(pmx) + len(png) == report['totalBytes'] < 1_000_000
     a = parse(pmx)
+    neck = report['neckBridge']
+    assert audit_join(a,neck['addedFaces']) == dict(patchOpenEdges=0,seamWeightMismatch=0.)
     assert a['rawBones'] == base['rawBones'] and a['tail'] == base['tail']
     assert len(a['bones']) == 73 and a['bones'][59]['parent'] == 58
     assert [b['name'] for b in a['bones'][58:60]] == ['首', '頭']

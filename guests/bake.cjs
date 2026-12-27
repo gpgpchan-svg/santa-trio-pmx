@@ -49,16 +49,33 @@ function load(name,isBody){
  return sample
 }
 const id=process.argv[2]
-const {p,n,f,uv,g}=JSON.parse(fs.readFileSync('cache/'+id+'.json'))
+const {p,n,f,uv,g,spans,upperRim}=JSON.parse(fs.readFileSync('cache/'+id+'.json'))
 const res=1024
 const sets=['head','body'].map((part,t)=>{
  let M=p.filter((pt,i)=>g[i]===t)
- let span=[0,1,2].map(k=>Math.max(...M.map(pt=>pt[k]))-Math.min(...M.map(pt=>pt[k])))
+ let span=spans?spans[t]:[0,1,2].map(k=>Math.max(...M.map(pt=>pt[k]))-Math.min(...M.map(pt=>pt[k])))
  let views=names.map(dir=>load('inputs/'+id+'-'+part+'/'+dir+'.png',t))
  console.log(id,part,views.map(v=>v.bb.join(',')).join(' '))
  return {span,views}
 })
 function shader(x,y,z,nx,ny,nz,k){
+ if(k===2){
+  // Restore the fabric sample on the lower edge, shade from the neck to the underside of the jaw.
+  const phi=x*2*Math.PI,t=y,throat=shader(z,nx,ny,0,0,nz,1)
+  // Continue the colour from the actual underside of the head onto the new ring.
+  let j=1
+  while(j<upperRim.length-1 && x>upperRim[j][0])j++
+  const a=upperRim[j-1],b=upperRim[j]
+  const [,hx,hy,hz]=mix(a,b,clamp((x-a[0])/(b[0]-a[0])))
+  const rim=shader(hx,hy,hz,0,0,0,0)
+  const tones={'mannequin':[243,194,159],'gold-sweep':[234,166,126],'silver-suit':[232,177,143],'round-glasses':[238,182,145],'black-jacket':[239,181,146]}
+  const c=Math.cos(phi),side=Math.abs(Math.sin(phi))
+  const skin=tones[id].map((v,i)=>v+[5,5,3][i]*side-[18,19,15][i]*fade(.12,1,c)-[23,28,28][i]*fade(.35,1,t)*fade(-.32,-.96,c))
+  const hair=fade(165,98,rim[0])*fade(-.25,.45,c)
+  const neck=mix(skin,rim,fade(.16+.69*hair,.92+.15*hair,t))
+  const end=id==='black-jacket'?.32:.24
+  return mix(throat,neck,fade(.015,end,t))
+ }
  let {views:[front,left,back,right],span:[sx,sy,sz]}=sets[k],prof=x<0?right:left,s=x<0?-1:1
  let ax=Math.abs(x),u=x/sx,q=z/sz*s
  if(k===0){

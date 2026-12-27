@@ -58,6 +58,10 @@ def verify(id):
  assert np.max(abs(np.linalg.norm(a['attr'][:,:3],axis=1)-1))<1e-4
  assert 0<=a['attr'][:,3:].min() and a['attr'][:,3:].max()<=1
  assert np.max(abs(a['weights'].sum(1)-1))<1.e-6 and a['weights'].min()>-1.e-6
+ from check_rig import audit_join
+ bridge=r['neckBridge']
+ assert r['triangles']==sum(r['inputFaces'])-bridge['removedCapFaces']+bridge['addedFaces']
+ assert audit_join(a,bridge['addedFaces'])==dict(patchOpenEdges=0,seamWeightMismatch=0.)
  assert r['unweighted']==r['skippedUV']==0
  assert max(r['elbowWristAfter'])<.35
  pts=a['p'][a['f']]
@@ -66,7 +70,7 @@ def verify(id):
  assert r['zeroAreaTriangles']==0
  assert Image.open(tx).size==(1024,1024)
  assert r['totalBytes']==pm.stat().st_size+tx.stat().st_size<1000000
- assert env['sharedSkeleton']==[True,True] and env['skeletons']==[73] and env['triangles']==[0]+r['inputFaces'] and sum(env['vertices'])==len(a['p'])
+ assert env['sharedSkeleton']==[True,True] and env['skeletons']==[73] and env['triangles']==[0]+[m[3] for m in a['materials']] and sum(env['vertices'])==len(a['p'])
  assert all(t['ready'] for t in env['textures']) and any(t['size']=={'width':1024,'height':1024} for t in env['textures'])
  original=read(id+'-head')[0]*r['headHeight']+r['headTranslation']
  got=a['p'][np.unique(a['f'][:r['inputFaces'][0]])]
