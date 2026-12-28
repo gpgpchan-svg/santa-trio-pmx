@@ -27,20 +27,20 @@
   "Gipi": {
     "edition": "01",
     "previous": "edb9f6ab50488439",
-    "current": "73342dbf15ca77e0",
-    "path": "res/character-decks/deck4/73342dbf15ca77e0/Gipi/Gipi.pmx"
+    "current": "3328ad6b28470004",
+    "path": "res/character-decks/deck4/3328ad6b28470004/Gipi/Gipi.pmx"
   },
   "Gemini": {
     "edition": "01",
     "previous": "f78e0214d0305abf",
-    "current": "66bdd72bd705515d",
-    "path": "res/character-decks/deck4/66bdd72bd705515d/Gemini/Gemini.pmx"
+    "current": "5f57e2895a8a7135",
+    "path": "res/character-decks/deck4/5f57e2895a8a7135/Gemini/Gemini.pmx"
   },
   "Claude": {
     "edition": "01",
     "previous": "0e6524971b3b1e00",
-    "current": "9e6ec1eb2c89a6ff",
-    "path": "res/character-decks/deck4/9e6ec1eb2c89a6ff/Claude/Claude.pmx"
+    "current": "8458d076a98c3b2d",
+    "path": "res/character-decks/deck4/8458d076a98c3b2d/Claude/Claude.pmx"
   },
   "guest-jensen": {
     "previous": "030bf3793bf1b09f",
