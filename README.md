@@ -1,10 +1,10 @@
 # Santa Trio PMX
 
-**토킹바 배포본** · [지피짱 01](models/Gipi/) · [잼짱 01](models/Gemini/) · [젠슨](versions/Jensen/030bf3793bf1b09f/) · [버전 목록과 캐릭터별 수정 요청](docs/character-feedback.ko.md)
+**토킹바 배포본** · [지피짱 01](models/Gipi/) · [잼짱 01](models/Gemini/) · [클로짱 01](models/Claude/) · [젠슨](models/Jensen/) · [아모데이](models/Amodei/) · [버전 목록과 캐릭터별 수정 요청](docs/character-feedback.ko.md)
 
-**[남성 손님 5인 · 올트먼, 트럼프, 클린턴, 게이츠, 머스크](guests/)** · [리깅된 PMX 5종 ZIP 받기](https://raw.githubusercontent.com/gpgpchan-svg/santa-trio-pmx/main/guests/TalkingBar-5-PMX-1K.zip)
+**[기존 손님 5인 · 올트먼, 트럼프, 클린턴, 게이츠, 머스크](guests/)** · [리깅된 PMX 5종 ZIP 받기](https://raw.githubusercontent.com/gpgpchan-svg/santa-trio-pmx/main/guests/TalkingBar-5-PMX-1K.zip)
 
-지피짱 01과 [잼짱 01](docs/gemini01.png)은 `models` 아래 각 모델 폴더에서 받으세요. 작은 수정은 같은 폴더에 덮어쓰며 이전 세대인 [지피 R5](versions/Gipi/R5/)와 [잼 R5](versions/Gemini/R5/)는 별도로 보관합니다.
+[세 명 체형 비교](docs/trio01.png) · 작은 수정은 각 01 폴더에 반영한다. 직전 세대인 [지피 R5](versions/Gipi/R5/), [잼 R5](versions/Gemini/R5/), [클로 R5](versions/Claude/R5/)를 별도로 보관한다.
 
 토킹바의 산타 유니폼을 입은 지피짱, 잼짱, 클로짱입니다. 세 캐릭터의 PMX 2.0 모델, Tripo에 실제로 입력한 네 방향 원화 24장, R4 재생성 코드와 검증 자료를 담았습니다.
 
@@ -25,13 +25,13 @@ ZIP을 풀고 `models`에서 원하는 캐릭터의 **폴더 전체**를 복사�
 
 | PMX 파일 | 정점 | 삼각형 | 재질 | 텍스처 |
 |---|---:|---:|---:|---:|
-| [Gipi.pmx](models/Gipi/Gipi.pmx) | 88,501 | 150,247 | 53 | 18 |
-| [Gemini.pmx](models/Gemini/Gemini.pmx) | 83,959 | 148,742 | 57 | 18 |
-| [Claude.pmx](models/Claude/Claude.pmx) | 83,823 | 146,763 | 51 | 15 |
+| [Gipi.pmx](models/Gipi/Gipi.pmx) | 93,465 | 158,223 | 58 | 18 |
+| [Gemini.pmx](models/Gemini/Gemini.pmx) | 87,421 | 153,890 | 62 | 18 |
+| [Claude.pmx](models/Claude/Claude.pmx) | 90,213 | 152,511 | 56 | 18 |
 
 R4는 착용 시 앞판과 옆선이 몸을 받치도록 조정하고, 목 아래 피부의 UV를 분리해 쇄골과 중앙 음영을 정리했습니다. [이전 호환판](https://github.com/gpgpchan-svg/santa-trio-pmx/tree/2b4c143491a184c6bc4cf207eee375664947014d)에서 교체한다면 캐릭터별 PMX와 `Folded.png`, 새 `Yoke.png`를 함께 적용하세요. 오프라인 비교는 내려받은 폴더에서 `docs/r4/compare/index.html`을 엽니다.
 
-- 세 모델 모두 본은 245개입니다. 지피짱 01과 잼짱 01은 각각 모프 13개, 강체 165개, 조인트 282개입니다. 클로짱은 모프 16개, 강체 149개, 조인트 132개입니다. 물리를 켠 뒤 기본 자세와 중력 방향을 확인하세요.
+- 세 모델은 각각 본 245개, 모프 13개, 강체 165개, 조인트 282개입니다. 물리를 켠 뒤 기본 자세와 중력 방향을 확인하세요.
 - 발화용 그룹 모프 `BarSpeechA`는 `あ`를 참조합니다. 둘을 동시에 최대로 적용하면 입이 과하게 벌어질 수 있습니다.
 - 헤어 10개, 가슴 2개, 치마 120개가 동적 강체입니다. 기존 잡기 지점 이름을 유지하면서 치마 강체 120개가 함께 반응하도록 변경했습니다. [기존 입력 규격](docs/touch.ko.md)은 R4 기준입니다.
 - 토킹바의 격리된 게임 빌드에서 세 명의 착용 상태와 물리 초기화를 확인했습니다. [검증 범위와 남은 과제](docs/r4/#토킹바의-낮-장면)에 촬영 환경과 각 상태별 검사 내용을 기록했습니다.

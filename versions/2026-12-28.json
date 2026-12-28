@@ -26,14 +26,30 @@
   },
   "Gipi": {
     "edition": "01",
-    "previous": "de78deeb1482e30b",
-    "current": "edb9f6ab50488439",
-    "path": "res/character-decks/deck4/edb9f6ab50488439/Gipi/Gipi.pmx"
+    "previous": "edb9f6ab50488439",
+    "current": "41eb9a79b13337c1",
+    "path": "res/character-decks/deck4/41eb9a79b13337c1/Gipi/Gipi.pmx"
   },
   "Gemini": {
     "edition": "01",
-    "previous": "baf1082705c04d2e",
-    "current": "f78e0214d0305abf",
-    "path": "res/character-decks/deck4/f78e0214d0305abf/Gemini/Gemini.pmx"
+    "previous": "f78e0214d0305abf",
+    "current": "4089208fd5fee13e",
+    "path": "res/character-decks/deck4/4089208fd5fee13e/Gemini/Gemini.pmx"
+  },
+  "Claude": {
+    "edition": "01",
+    "previous": "0e6524971b3b1e00",
+    "current": "237243d7a53db92b",
+    "path": "res/character-decks/deck4/237243d7a53db92b/Claude/Claude.pmx"
+  },
+  "guest-jensen": {
+    "previous": "030bf3793bf1b09f",
+    "current": "440c80a04f05e9b7",
+    "path": "res/after-hours/guest/jensen/440c80a04f05e9b7/body.pmx"
+  },
+  "guest-amodei": {
+    "previous": null,
+    "current": "f503e9a0f8c11edd",
+    "path": "res/after-hours/guest/amodei/f503e9a0f8c11edd/body.pmx"
   }
 }
