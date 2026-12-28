@@ -8,7 +8,17 @@
 python pipeline/verify.py
 ```
 
-기본 대상은 `models/Gipi`, `models/Gemini`, `models/Claude`입니다. PMX 3개, 텍스처 49개, 초상화 3개를 읽어 `models.sha256`과 대조합니다. 파일이 누락되거나 내용이 다르면 종료 코드 1을 반환합니다.
+기본 대상은 `models/Gipi`, `models/Gemini`, `models/Claude`입니다. PMX 3개, 텍스처 55개, 초상화 3개를 읽어 `models.sha256`과 대조합니다. 파일이 누락되거나 내용이 다르면 종료 코드 1을 반환합니다.
+
+## 잼짱 01 목 명암표 재생성
+
+[설치 절차](../README.md#무결성-검사와-재생성)에 따라 Pillow를 설치한 뒤 실행합니다. 현재 잼짱 01 또는 목 명암표를 적용하기 직전의 같은 모델에서 시작할 수 있습니다. 원본을 유지하고 결과를 새 폴더에 저장합니다.
+
+```sh
+python pipeline/gemini_neck.py models/Gemini rebuilt-neck/Gemini
+```
+
+`NeckLight.png`는 목과 어깨를 포함한 두 피부 재질에만 연결합니다. [낮과 밤의 검수 화면](../docs/gemini01.png)에서 목 아래로 이어지는 그늘을 비교할 수 있습니다.
 
 ## Tripo 입력 24장 검사
 

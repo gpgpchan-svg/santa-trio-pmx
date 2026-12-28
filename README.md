@@ -21,13 +21,13 @@
 
 ## 모델 열기
 
-ZIP을 풀고 `models`에서 원하는 캐릭터의 **폴더 전체**를 복사하세요. PMX와 PNG는 같은 폴더에 있어야 합니다. 기본 복장은 산타 유니폼이며 성인 캐릭터의 의상 전환용 대체 표면이 포함되어 있습니다.
+ZIP을 풀고 `models`에서 원하는 캐릭터의 **폴더 전체**를 복사하세요. PMX와 PNG는 같은 폴더에 있어야 합니다. 잼짱 01에는 목과 어깨의 툰 명암표 `NeckLight.png`도 포함됩니다. 기본 복장은 산타 유니폼이며 성인 캐릭터의 의상 전환용 대체 표면이 포함되어 있습니다.
 
 | PMX 파일 | 정점 | 삼각형 | 재질 | 텍스처 |
 |---|---:|---:|---:|---:|
-| [Gipi.pmx](models/Gipi/Gipi.pmx) | 93,465 | 158,223 | 58 | 18 |
-| [Gemini.pmx](models/Gemini/Gemini.pmx) | 87,421 | 153,890 | 62 | 18 |
-| [Claude.pmx](models/Claude/Claude.pmx) | 90,213 | 152,511 | 56 | 18 |
+| [Gipi.pmx](models/Gipi/Gipi.pmx) | 94,197 | 158,454 | 58 | 18 |
+| [Gemini.pmx](models/Gemini/Gemini.pmx) | 111,212 | 159,536 | 55 | 19 |
+| [Claude.pmx](models/Claude/Claude.pmx) | 91,363 | 152,679 | 56 | 18 |
 
 R4는 착용 시 앞판과 옆선이 몸을 받치도록 조정하고, 목 아래 피부의 UV를 분리해 쇄골과 중앙 음영을 정리했습니다. [이전 호환판](https://github.com/gpgpchan-svg/santa-trio-pmx/tree/2b4c143491a184c6bc4cf207eee375664947014d)에서 교체한다면 캐릭터별 PMX와 `Folded.png`, 새 `Yoke.png`를 함께 적용하세요. 오프라인 비교는 내려받은 폴더에서 `docs/r4/compare/index.html`을 엽니다.
 
@@ -44,7 +44,7 @@ R4는 착용 시 앞판과 옆선이 몸을 받치도록 조정하고, 목 아�
 
 ## 무결성 검사와 재생성
 
-모델만 확인할 때는 저장소 루트에서 Python 3.12 표준 라이브러리로 실행할 수 있습니다. PMX 3개, 참조 텍스처 50개와 초상화 3개를 [배포 목록](models.sha256)과 대조합니다.
+모델만 확인할 때는 저장소 루트에서 Python 3.12 표준 라이브러리로 실행할 수 있습니다. PMX 3개, 참조 텍스처 55개와 초상화 3개를 [배포 목록](models.sha256)과 대조합니다.
 
 ```sh
 python pipeline/verify.py
