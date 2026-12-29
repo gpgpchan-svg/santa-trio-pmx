@@ -1,5 +1,12 @@
 # Santa Trio PMX
 
+토킹바의 지피짱, 잼짱, 클로짱 01입니다. 아래 사진은 세 캐릭터를 라군바에서 직접 촬영한 게임 화면입니다. 사진을 누르면 1,440 × 1,860 크기로 볼 수 있습니다.
+
+| 지피짱 · Gipi | 잼짱 · Gemini | 클로짱 · Claude |
+|:---:|:---:|:---:|
+| [![지피짱 01 · 라군바 낮 장면](docs/trio01/Gipi.webp)](docs/trio01/Gipi.webp) | [![잼짱 01 · 라군바 낮 장면](docs/trio01/Gemini.webp)](docs/trio01/Gemini.webp) | [![클로짱 01 · 라군바 낮 장면](docs/trio01/Claude.webp)](docs/trio01/Claude.webp) |
+| [모델 폴더](models/Gipi/) · [머리](inputs/tripo/Gipi/head/) · [몸체](inputs/tripo/Gipi/body/) | [모델 폴더](models/Gemini/) · [머리](inputs/tripo/Gemini/head/) · [몸체](inputs/tripo/Gemini/body/) | [모델 폴더](models/Claude/) · [머리](inputs/tripo/Claude/head/) · [몸체](inputs/tripo/Claude/body/) |
+
 **[공용 바디 01 제작 스킬](.agents/skills/trio-body-01/SKILL.md)** · 이 저장소에서 Codex에 `$trio-body-01`을 불러 새 캐릭터를 만듭니다. 지피·잼·클로 중 하나를 골라 작업본을 만들고 Tripo P2 원화, A 자세, 관절 웨이트와 표정을 검수할 수 있습니다.
 
 **[이용 조건](LICENSE.md)** · 트리오와 공용 바디를 쓰는 게임 한 편의 누적 총매출이 미화 10,000달러 미만이면 무엇을 하든 자유입니다. 10,000달러 이상인 게임에서 사용하려면 별도 허가가 필요합니다.
@@ -10,18 +17,9 @@
 
 [세 명 체형 비교](docs/trio01.png) · 작은 수정은 각 01 폴더에 반영한다. 직전 세대인 [지피 R5](versions/Gipi/R5/), [잼 R5](versions/Gemini/R5/), [클로 R5](versions/Claude/R5/)를 별도로 보관한다.
 
-토킹바의 산타 유니폼을 입은 지피짱, 잼짱, 클로짱입니다. 세 캐릭터의 PMX 2.0 모델, Tripo에 실제로 입력한 네 방향 원화 24장, R4 재생성 코드와 검증 자료를 담았습니다.
-
 **업데이트할 때는 해당 모델 폴더 전체를 교체하세요.** 지피짱 01에는 공용 바디와 새 산타복, 모자 및 입가 보정이 포함됩니다. 토킹바에서 모자를 제외한 정수리 높이는 지피짱과 클로짱 170cm, 잼짱 166cm입니다. 키 설정과 손 입력 처리는 게임에서 적용됩니다.
 
 **[전체 ZIP 받기](https://github.com/gpgpchan-svg/santa-trio-pmx/archive/refs/heads/main.zip)** · [Tripo 원화와 생성 설정](inputs/tripo/) · [R4 수정 전후와 게임 화면](docs/r4/) · [제작 과정](docs/production.ko.md) · [재생성 방법](pipeline/)
-
-### R4 당시의 비교 화면과 입력 원화
-
-| 지피짱 · Gipi | 잼짱 · Gemini | 클로짱 · Claude |
-|:---:|:---:|:---:|
-| ![지피짱 낮 바](docs/r4/compare/bar-Gipi-0.png) | ![잼짱 낮 바](docs/r4/compare/bar-Gemini-0.png) | ![클로짱 낮 바](docs/r4/compare/bar-Claude-0.png) |
-| [모델 폴더](models/Gipi/) · [머리](inputs/tripo/Gipi/head/) · [몸체](inputs/tripo/Gipi/body/) | [모델 폴더](models/Gemini/) · [머리](inputs/tripo/Gemini/head/) · [몸체](inputs/tripo/Gemini/body/) | [모델 폴더](models/Claude/) · [머리](inputs/tripo/Claude/head/) · [몸체](inputs/tripo/Claude/body/) |
 
 ## 모델 열기
 

@@ -52,12 +52,11 @@ python -m http.server 8080 --bind 127.0.0.1 --directory docs/r4/compare
 
 | 지피짱 | 잼짱 | 클로짱 |
 |:---:|:---:|:---:|
-| ![지피짱 정면](compare/bar-Gipi-0.png) | ![잼짱 정면](compare/bar-Gemini-0.png) | ![클로짱 정면](compare/bar-Claude-0.png) |
 | ![지피짱 사선](compare/bar-Gipi-45.png) | ![잼짱 사선](compare/bar-Gemini-45.png) | ![클로짱 사선](compare/bar-Claude-45.png) |
 | ![지피짱 측면](compare/bar-Gipi-90.png) | ![잼짱 측면](compare/bar-Gemini-90.png) | ![클로짱 측면](compare/bar-Claude-90.png) |
 
 - 토킹바와 같은 빌드의 격리된 방장 진입점에서 세 캐릭터를 함께 로드했다. 개인별 촬영 시 관찰 카메라를 사용하고 나머지 두 명을 잠시 숨겼다. 동작 중의 시선과 자세는 매번 달라진다.
-- [첫 촬영 기록](evidence/game-r4.json)에서 지피짱과 클로짱을, [재촬영 기록](evidence/game-r4b.json)에서 잼짱을 선택했다. 각각 9장씩 기록된 두 실행 중 위 9장을 보관했다. 잼짱은 첫 촬영 중 뒤로 돌아서 측면이 잘 보이지 않았다.
+- [첫 촬영 기록](evidence/game-r4.json)에서 지피짱과 클로짱을, [재촬영 기록](evidence/game-r4b.json)에서 잼짱을 선택했다. 각각 9장씩 기록된 두 실행 중 사선과 측면 6장을 보관했다. 잼짱은 첫 촬영 중 뒤로 돌아서 측면이 잘 보이지 않았다.
 - 세 명 모두 본 218개, 강체 149개가 로드됐고 본 행렬이 유한했다. 텍스처가 준비됐으며 헤어 10개, 가슴 2개, 치마 120개의 동적 강체를 확인했다. [손 접촉 시험](../touch.ko.md)은 이전 호환판 기록이다.
 - 별도 Babylon-MMD 뷰어에서 전환 전·후 재질 표시와 기본 복장 복귀를 검사했다. [지피짱](evidence/switch-Gipi.json) · [잼짱](evidence/switch-Gemini.json) · [클로짱](evidence/switch-Claude.json)
 - 실행 환경의 테스트 결과는 당시 기록이다. 저장소에는 게임 서버나 계정 연결이 포함되지 않는다. OCI 운영 환경과 실기기 성능, 모든 자세의 동적 간섭, 상의 전환 중의 전체 동작은 추가 검증 대상이다.
