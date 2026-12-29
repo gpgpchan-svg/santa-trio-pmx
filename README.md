@@ -1,5 +1,9 @@
 # Santa Trio PMX
 
+**[공용 바디 01 제작 스킬](.agents/skills/trio-body-01/SKILL.md)** · 이 저장소에서 Codex에 `$trio-body-01`을 불러 새 캐릭터를 만듭니다. 지피·잼·클로 중 하나를 골라 작업본을 만들고 Tripo P2 원화, A 자세, 관절 웨이트와 표정을 검수할 수 있습니다.
+
+**[이용 조건](LICENSE.md)** · 트리오와 공용 바디를 쓰는 게임 한 편의 누적 총매출이 미화 10,000달러 미만이면 무엇을 하든 자유입니다. 10,000달러 이상인 게임에서 사용하려면 별도 허가가 필요합니다.
+
 **토킹바 배포본** · [지피짱 01](models/Gipi/) · [잼짱 01](models/Gemini/) · [클로짱 01](models/Claude/) · [젠슨](models/Jensen/) · [아모데이](models/Amodei/) · [버전 목록과 캐릭터별 수정 요청](docs/character-feedback.ko.md)
 
 **[기존 손님 5인 · 올트먼, 트럼프, 클린턴, 게이츠, 머스크](guests/)** · [리깅된 PMX 5종 ZIP 받기](https://raw.githubusercontent.com/gpgpchan-svg/santa-trio-pmx/main/guests/TalkingBar-5-PMX-1K.zip)
@@ -25,9 +29,9 @@ ZIP을 풀고 `models`에서 원하는 캐릭터의 **폴더 전체**를 복사�
 
 | PMX 파일 | 정점 | 삼각형 | 재질 | 텍스처 |
 |---|---:|---:|---:|---:|
-| [Gipi.pmx](models/Gipi/Gipi.pmx) | 94,197 | 158,454 | 58 | 18 |
-| [Gemini.pmx](models/Gemini/Gemini.pmx) | 111,212 | 159,536 | 55 | 19 |
-| [Claude.pmx](models/Claude/Claude.pmx) | 91,363 | 152,679 | 56 | 18 |
+| [Gipi.pmx](models/Gipi/Gipi.pmx) | 96,212 | 161,278 | 58 | 19 |
+| [Gemini.pmx](models/Gemini/Gemini.pmx) | 113,195 | 162,332 | 55 | 20 |
+| [Claude.pmx](models/Claude/Claude.pmx) | 93,543 | 155,628 | 56 | 19 |
 
 R4는 착용 시 앞판과 옆선이 몸을 받치도록 조정하고, 목 아래 피부의 UV를 분리해 쇄골과 중앙 음영을 정리했습니다. [이전 호환판](https://github.com/gpgpchan-svg/santa-trio-pmx/tree/2b4c143491a184c6bc4cf207eee375664947014d)에서 교체한다면 캐릭터별 PMX와 `Folded.png`, 새 `Yoke.png`를 함께 적용하세요. 오프라인 비교는 내려받은 폴더에서 `docs/r4/compare/index.html`을 엽니다.
 
@@ -44,7 +48,7 @@ R4는 착용 시 앞판과 옆선이 몸을 받치도록 조정하고, 목 아�
 
 ## 무결성 검사와 재생성
 
-모델만 확인할 때는 저장소 루트에서 Python 3.12 표준 라이브러리로 실행할 수 있습니다. PMX 3개, 참조 텍스처 55개와 초상화 3개를 [배포 목록](models.sha256)과 대조합니다.
+모델만 확인할 때는 저장소 루트에서 Python 3.12 표준 라이브러리로 실행할 수 있습니다. PMX 3개, 참조 텍스처 58개와 초상화 3개를 [배포 목록](models.sha256)과 대조합니다.
 
 ```sh
 python pipeline/verify.py
@@ -64,4 +68,4 @@ bash rebuild.sh
 
 ## 사용 및 출처
 
-초기 3D 형상 제작에는 Tripo를 이용했습니다. 조립과 리깅, 표면 보정, PMX 출력에는 모델별 스크립트를 사용합니다. 캐릭터 및 장식에 사용된 각 상표는 해당 권리자에게 귀속됩니다. 공개 게시만으로 별도의 재배포·상업 이용 허락이 부여되지는 않습니다.
+초기 3D 형상 제작에는 Tripo를 이용했습니다. 조립과 리깅, 표면 보정, PMX 출력에는 모델별 스크립트를 사용합니다. [이용 허락](LICENSE.md)은 지피짱·잼짱·클로짱과 공용 바디, 제작 코드·스킬과 그 수정본에 적용합니다. 다른 손님 캐릭터와 제3자의 상표 등은 제외합니다.

@@ -128,14 +128,14 @@ def vertices(r):
     return count, influence, max_error
 
 
-def materials(r, textures, index_count):
+def materials(r, textures, index_count, slots=None):
     material_count = r.count(500)
     faces = 0
     for _ in range(material_count):
         name = r.text()
         r.text()
         r.floats(11)
-        r.take(1)
+        flags, = r.read("B")
         r.floats(5)
         tex, sphere, sphere_mode, shared = r.read("iiBB")
         check(-1 <= tex < len(textures) and -1 <= sphere < len(textures),
@@ -147,6 +147,8 @@ def materials(r, textures, index_count):
         r.text()
         n = r.count()
         check(n % 3 == 0, f"Invalid triangle count in {name}")
+        if slots is not None:
+            slots.append((name, textures[tex] if tex >= 0 else None, flags, n // 3))
         faces += n
     check(faces == index_count, "Material ranges do not cover the index buffer")
     return material_count
@@ -247,8 +249,10 @@ class Model:
         check(len(self.textures) == len(set(self.textures)), "Repeated texture")
         for name in self.textures:
             check(re.fullmatch(r"[A-Za-z0-9_-]+\.png", name), "Invalid texture path")
-        self.materials = materials(r, self.textures, count)
-        self.bones = read_bones(r)
+        self.material_slots = []
+        self.materials = materials(r, self.textures, count, self.material_slots)
+        self.bone_positions = {}
+        self.bones = read_bones(r, self.bone_positions)
         check(all(0 <= i < len(self.bones) for i in self.weights), "Invalid skin bone")
         self.morph_offset = r.pos
         self.morphs = read_morphs(r, self.vertices, self.materials)
@@ -278,7 +282,13 @@ class Model:
         check(r.pos == len(data), "Unexpected trailing PMX content")
 
     def check_release(self, actor, *, current=False):
-        body01 = current and actor in MODELS.values()
+        self._check_profile(actor, current, current and actor in MODELS.values())
+
+    def check_body01(self, actor):
+        """Validate a new Body 01 actor without changing the published cast."""
+        self._check_profile(actor, current=True, body01=True)
+
+    def _check_profile(self, actor, current, body01):
         name = "Singularity " + actor
         check(self.names == [name, f"{actor} - Santa Body 01" if body01 else name], "Unexpected PMX model name")
         if body01:
