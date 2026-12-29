@@ -12,9 +12,12 @@ ROOT = Path(__file__).resolve().parent
 BASE = '99d9387899f151695cebd0a18f74c6b70ce698e8'
 
 
-def previous(key, name):
+ALIGNED = 'c43e64d93d0565d44398b1c8e4d3d34e4f91e8ff'
+
+
+def previous(key, name, revision=BASE):
     return subprocess.check_output(
-        ['git', 'show', f'{BASE}:guests/build/{key}/{name}'], cwd=ROOT)
+        ['git', 'show', f'{revision}:guests/build/{key}/{name}'], cwd=ROOT)
 
 
 def image_shift(folder, view, expected):
@@ -37,8 +40,22 @@ def image_shift(folder, view, expected):
 def check(key, r):
     folder = ROOT / 'build' / key
     prev = previous(key, 'body.pmx')
-    current = (folder / 'body.pmx').read_bytes()
+    # Compare the archived pose renders against the alignment pass, then verify
+    # that the released mesh contains exactly the reproducible collar correction.
+    from collar import fit_collar
+    current = previous(key, 'body.pmx', ALIGNED)
     a, b = parse(prev), parse(current)
+    final = parse((folder / 'body.pmx').read_bytes())
+    bridge = r['neckBridge']
+    p, attr = fit_collar(key, b['p'], b['attr'], b['f'], b['materials'][0][-1],
+                         bridge['addedFaces'], bridge['uvRect'])
+    assert np.array_equal(p.astype(np.float32), final['p'])
+    assert np.array_equal(attr.astype(np.float32), final['attr'])
+    for field in ('f', 'weights'):
+        assert np.array_equal(b[field], final[field])
+    for field in ('head', 'rawBones', 'tail', 'rawMats'):
+        assert b[field] == final[field]
+    audit_join(final, bridge['addedFaces'])
     dz = r['posture']['moveBack']
     assert (folder/'face.png').read_bytes() == previous(key, 'face.png')
     assert np.array_equal(a['attr'][:,3:], b['attr'][:,3:])

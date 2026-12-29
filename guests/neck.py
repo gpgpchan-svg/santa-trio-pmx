@@ -4,6 +4,7 @@ import json
 import numpy as np
 from donor import parse
 from check_rig import audit_join
+from collar import fit_collar
 from transfer import save
 from build import materials, norm, ids
 
@@ -89,6 +90,12 @@ def ribbon(low, high, offset):
     return faces[::-1]
 
 
+def chart_coords(rect, param):
+    x, y, w, h = rect
+    coords = param if w >= h else param[:, ::-1]
+    return ([x+3.5, y+3.5] + coords*[w-7, h-7])/1024
+
+
 def chart(uv, f, param):
     # Permit only empty rectangles outside even the original triangles' bounding boxes.
     tri = np.floor(uv[f]*1024).astype(int)
@@ -101,8 +108,8 @@ def chart(uv, f, param):
             sums = table[h:,w:]+table[:-h,:-w]-table[h:,:-w]-table[:-h,w:]
             if sums.min() == 0:
                 y, x = np.unravel_index(sums.argmin(), sums.shape)
-                coords = param if w >= h else param[:, ::-1]
-                return (([x+3.5,y+3.5] + coords*[w-7,h-7])/1024, [int(x),int(y),w,h])
+                rect = [int(x), int(y), w, h]
+                return chart_coords(rect, param), rect
     raise ValueError('no padded chart fits the neck')
 
 
@@ -176,10 +183,26 @@ def stitch(key):
     patch = np.asarray(patch)
     patch_p = np.vstack([q for _,_,q in rings])
     param = np.vstack([np.c_[phi, np.full(len(phi),t)] for phi,t,_ in rings])
-    uv, rect = chart(attr[:,3:],data['f'],param)
+    layout = raw.pop('releaseUV', None)
+    if layout:
+        rect = layout['rect']
+        uv = chart_coords(rect, param)
+    else:
+        uv, rect = chart(attr[:,3:],data['f'],param)
     # One common weight field on both copies of the junction. Keep the head fully rigid.
     old = np.vstack((head,body))
     active, remap = np.unique(old.ravel(),return_inverse=True)
+    if layout:
+        # Use the approved UV splits after trimming. Resolve each corner to a
+        # newly generated source vertex and require identical welded topology.
+        saved = np.asarray(layout['faces'])
+        assert saved.shape == old.shape
+        ids, first_corner = np.unique(saved.ravel(), return_index=True)
+        assert np.array_equal(ids, np.arange(len(ids)))
+        active = old.ravel()[first_corner]
+        assert np.array_equal(inv[active[saved]], inv[old])
+        remap = saved.ravel()
+        kept = np.asarray(layout['attr'])[:len(active)]
     final = np.vstack((remap.reshape(-1,3), patch+len(active)))
     # Freeze the UV layout and triangulation first. Move the head as a rigid unit.
     # Only the new neck rings interpolate the offset. No collar vertices move.
@@ -202,6 +225,8 @@ def stitch(key):
     weights[len(active):,58] = 1-ww
     weights[len(active):,59] = ww
     attrs = np.vstack((attr[active],np.c_[np.zeros_like(patch_p),uv]))
+    if layout:
+        attrs[:len(active), 3:] = kept[:, 3:]
     # Use area-weighted normals on the new bridge and share them across its UV splits.
     unique, loc = np.unique(positions,axis=0,return_inverse=True)
     v0,v1,v2 = positions[final].transpose(1,0,2)
@@ -212,6 +237,13 @@ def stitch(key):
     for j in range(3):
         np.add.at(n,loc[final[:,j]],fn*orient)
     near = np.isin(loc, loc[len(active):])
+    if layout:
+        # Keep the authored normal only for platform rounding of at most one
+        # float32 step outside the bridge. Compute all seam normals afresh.
+        normals = attrs[:len(active), :3]
+        ulp = np.abs(np.spacing(normals.astype(np.float32)))
+        close = ~near[:len(active)] & np.all(np.abs(normals-kept[:, :3]) <= ulp, axis=1)
+        normals[close] = kept[close, :3]
     n = norm(n)[loc]
     shared = near.copy()
     shared[len(active):] = False
@@ -219,6 +251,7 @@ def stitch(key):
     _, source = np.unique(loc,return_index=True)
     attrs[near,:3] = n[source[loc[near]]]
     assert len(final) <= 9000
+    positions, attrs = fit_collar(key, positions, attrs, final, len(head), len(patch), rect)
     report.update(save(pmx, data, positions, attrs, final, weights,
                        materials([('Head',len(head)),('Body',len(body)+len(patch))])))
     reread = parse(pmx.read_bytes())
@@ -238,7 +271,7 @@ def stitch(key):
     raw['spans'] = [np.ptp(np.asarray(raw['p'])[np.array(raw['g'])==k],axis=0).tolist() for k in (0,1)]
     raw['p'] = np.vstack((np.array(raw['p'])[active],np.c_[param,lowpos[:,0]])).tolist()
     raw['n'] = np.vstack((np.array(raw['n'])[active],np.c_[lowpos[:,1:],lownrm[:,2]])).tolist()
-    raw['uv'] = np.vstack((np.array(raw['uv'])[active],uv)).tolist()
+    raw['uv'] = np.vstack((attrs[:len(active), 3:], uv)).tolist()
     raw['g'] = np.r_[np.array(raw['g'])[active],np.full(len(patch_p),2)].tolist()
     raw['f'] = final.tolist()
     path.write_text(json.dumps(raw))

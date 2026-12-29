@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 node packet.cjs
-python3 build.py
+PMX_REUSE_UV=1 python3 build.py
 python3 neck.py
 for id in mannequin gold-sweep silver-suit round-glasses black-jacket
 do

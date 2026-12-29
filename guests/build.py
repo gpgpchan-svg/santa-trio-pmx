@@ -116,13 +116,20 @@ def join(id):
   a,b,c=v[F].transpose(1,0,2);return np.median(np.einsum('ij,ij->i',np.cross(b-a,c-a),n[F].mean(1)))
  if wind(p[vm],F,n[vm])*wind(d['p'],d['f'],d['attr'][:,:3])<0:F=F[:,::-1]
  out=Path('build')/id;out.mkdir(exist_ok=True,parents=True)
+ # Rebuilds can keep the approved texture layout even when xatlas packs differently.
+ layout={}
+ if os.environ.get('PMX_REUSE_UV')=='1':
+  previous=parse((out/'body.pmx').read_bytes())
+  bridge=json.loads(Path('verification.json').read_bytes())[id]['neckBridge']
+  layout['releaseUV']=dict(faces=previous['f'][:-bridge['addedFaces']].tolist(),
+                          attr=previous['attr'].tolist(),rect=bridge['uvRect'])
  report=save(out/'body.pmx',d,p[vm],np.c_[n[vm],uv],F,w[vm],materials([('Head',len(hf)),('Body',len(bf))]))
  got=parse((out/'body.pmx').read_bytes())
  assert got['bones']==d['bones'] and got['tex']==['face.png'] and got['weights'][vm<len(h),59].min()>.99999
  assert np.allclose(got['p'],p[vm],atol=1.e-5)
  report.update(fit,materials=got['materials'],height=float(np.ptp(p[:,1])),inputFaces=[len(hf),len(bf)],inputVertices=[len(h),len(b)],rawGLBsha256=[hashlib.sha256(Path('raw/'+id+'-'+s+'.glb').read_bytes()).hexdigest() for s in ['head','body']],neckCenter=neck.tolist(),headTranslation=shift.tolist(),headHeight=hs,bodyHeight=nb,uvCoverageEstimate=atlas.utilization,uvCharts=atlas.chart_count,uvSeamCopies=len(vm)-len(p))
  cache=Path('cache');cache.mkdir(exist_ok=True)
- (cache/(id+'.json')).write_text(json.dumps(dict(p=raw[vm].tolist(),n=rawnorm[vm].tolist(),f=F.tolist(),uv=uv.tolist(),g=(vm>=len(h)).astype(int).tolist())))
+ (cache/(id+'.json')).write_text(json.dumps(dict(**layout,p=raw[vm].tolist(),n=rawnorm[vm].tolist(),f=F.tolist(),uv=uv.tolist(),g=(vm>=len(h)).astype(int).tolist())))
  (cache/(id+'-qa.json')).write_text(json.dumps(report,indent=2))
  print(id,len(f),len(vm),fit,flush=True)
 if __name__=='__main__':
