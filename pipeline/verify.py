@@ -26,7 +26,7 @@ def manifest(baseline=False, *, r4=False):
     name = "source/BASELINE.sha256" if baseline else ("source/R4.sha256" if r4 else "models.sha256")
     lines = (HERE.parent / name).read_text(encoding="utf-8").splitlines()
     hashes = {path.removeprefix("./"): digest for digest, path in (s.split("  ", 1) for s in lines)}
-    check(len(lines) == len(hashes) == (49 if baseline else 52 if r4 else 61), "Invalid release manifest")
+    check(len(lines) == len(hashes) == (49 if baseline else 52 if r4 else 64), "Invalid release manifest")
     return hashes
 
 
