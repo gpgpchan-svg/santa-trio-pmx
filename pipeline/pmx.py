@@ -41,6 +41,7 @@ class Reader:
         self.data = data
         self.pos = 0
         self.bone_fmt = "i"
+        self.vertex_fmt = "I"
 
     def take(self, size):
         start = self.pos
@@ -213,7 +214,7 @@ def read_morphs(r, vertex_count, material_count):
         elif kind == 1:
             active = False
             for _ in range(n):
-                check(r.count() < vertex_count, f"Invalid vertex in {name}")
+                check(r.read(r.vertex_fmt)[0] < vertex_count, f"Invalid vertex in {name}")
                 active |= any(r.floats(3))
             check(active, f"Empty vertex displacement in {name}")
         elif kind == 8:
@@ -233,10 +234,12 @@ class Model:
     def __init__(self, data):
         r = Reader(data)
         header = r.read("4sf9B")
-        bone_size = header[8]
-        check(bone_size in (2, 4) and header == (b"PMX ", 2.0, 8, 1, 0, 4, 4, 4, bone_size, 4, 4),
-              "Expected PMX 2.0 UTF-8, 2/4-byte bone indices, other indices 4 bytes and no extra UVs")
+        vertex_size, bone_size = header[5], header[8]
+        check(vertex_size in (2, 4) and bone_size in (2, 4) and
+              header == (b"PMX ", 2.0, 8, 1, 0, vertex_size, 4, 4, bone_size, 4, 4),
+              "Expected PMX 2.0 UTF-8, 2/4-byte vertex and bone indices, other indices 4 bytes and no extra UVs")
         r.bone_fmt = "h" if bone_size == 2 else "i"
+        r.vertex_fmt = "H" if vertex_size == 2 else "I"
         self.names = [r.text(), r.text()]
         self.end_names = r.pos
         r.text()
@@ -245,8 +248,9 @@ class Model:
         count = r.count()
         check(count and count % 3 == 0, "Invalid triangle buffer length")
         self.triangles = count // 3
-        offset = r.take(4*count)
-        for a, b, c in struct.iter_unpack("<3I", memoryview(data)[offset:r.pos]):
+        check(self.vertices <= 1 << (8 * vertex_size), "Too many vertices for the index size")
+        offset = r.take(vertex_size * count)
+        for a, b, c in struct.iter_unpack("<3" + r.vertex_fmt, memoryview(data)[offset:r.pos]):
             check(max(a, b, c) < self.vertices and a != b and b != c and c != a,
                   "Invalid or repeated triangle index")
         self.textures = [r.text() for _ in range(r.count(256))]

@@ -27,9 +27,9 @@ ZIP을 풀고 `models`에서 원하는 캐릭터의 **폴더 전체**를 복사�
 
 | PMX 파일 | 정점 | 삼각형 | 재질 | 텍스처 |
 |---|---:|---:|---:|---:|
-| [Gipi.pmx](models/Gipi/Gipi.pmx) | 76,272 | 124,892 | 58 | 19 |
-| [Gemini.pmx](models/Gemini/Gemini.pmx) | 88,836 | 123,986 | 55 | 20 |
-| [Claude.pmx](models/Claude/Claude.pmx) | 75,032 | 121,944 | 56 | 19 |
+| [Gipi.pmx](models/Gipi/Gipi.pmx) | 63,446 | 100,372 | 58 | 19 |
+| [Gemini.pmx](models/Gemini/Gemini.pmx) | 74,537 | 100,164 | 55 | 20 |
+| [Claude.pmx](models/Claude/Claude.pmx) | 62,930 | 98,672 | 56 | 19 |
 
 R4는 착용 시 앞판과 옆선이 몸을 받치도록 조정하고, 목 아래 피부의 UV를 분리해 쇄골과 중앙 음영을 정리했습니다. [이전 호환판](https://github.com/gpgpchan-svg/santa-trio-pmx/tree/2b4c143491a184c6bc4cf207eee375664947014d)에서 교체한다면 캐릭터별 PMX와 `Folded.png`, 새 `Yoke.png`를 함께 적용하세요. 오프라인 비교는 내려받은 폴더에서 `docs/r4/compare/index.html`을 엽니다.
 
