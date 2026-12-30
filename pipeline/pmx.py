@@ -40,6 +40,7 @@ class Reader:
     def __init__(self, data):
         self.data = data
         self.pos = 0
+        self.bone_fmt = "i"
 
     def take(self, size):
         start = self.pos
@@ -85,7 +86,7 @@ def read_body(r, bone_count):
     start = r.pos
     name, english = r.text(), r.text()
     fields = r.pos
-    bone, group, mask, shape = r.read("iBHB")
+    bone, group, mask, shape = r.read(r.bone_fmt + "BHB")
     check(0 <= bone < bone_count and 0 <= group < 16 and shape == 0,
           f"Invalid binding or shape for {name}")
     radius = r.floats(3)[0]
@@ -108,13 +109,13 @@ def vertices(r):
         check(sum(x*x for x in v[3:6]) > 1e-12, f"Zero normal on vertex {i}")
         kind, = r.read("B")
         if kind == 0:
-            bones, weights = r.read("i"), (1.0,)
+            bones, weights = r.read(r.bone_fmt), (1.0,)
         elif kind == 1:
-            bones = r.read("2i")
+            bones = r.read("2" + r.bone_fmt)
             a, = r.floats(1)
             weights = (a, 1-a)
         elif kind == 2:
-            bones, weights = r.read("4i"), r.floats(4)
+            bones, weights = r.read("4" + r.bone_fmt), r.floats(4)
         else:
             raise ValueError(f"Unexpected vertex weight type {kind} on vertex {i}")
         max_error = max(max_error, abs(sum(weights) - 1))
@@ -163,15 +164,15 @@ def read_bones(r, positions=None):
         pos = r.floats(3)
         if positions is not None:
             positions[names[-1]] = pos
-        parent, _, flags = r.read("iiH")
+        parent, _, flags = r.read(r.bone_fmt + "iH")
         check(-1 <= parent < n, "Invalid bone parent")
         parents.append(parent)
         if flags & 1:
-            check(-1 <= r.read("i")[0] < n, "Invalid tail bone")
+            check(-1 <= r.read(r.bone_fmt)[0] < n, "Invalid tail bone")
         else:
             r.floats(3)
         if flags & 0x300:
-            check(0 <= r.read("i")[0] < n, "Invalid append transform source")
+            check(0 <= r.read(r.bone_fmt)[0] < n, "Invalid append transform source")
             r.floats(1)
         if flags & 0x400:
             r.floats(3)
@@ -180,11 +181,11 @@ def read_bones(r, positions=None):
         if flags & 0x2000:
             r.take(4)
         if flags & 0x20:
-            check(0 <= r.read("i")[0] < n, "Invalid IK target")
+            check(0 <= r.read(r.bone_fmt)[0] < n, "Invalid IK target")
             r.count()
             r.floats(1)
             for _ in range(r.count(n)):
-                index, limited = r.read("iB")
+                index, limited = r.read(r.bone_fmt + "B")
                 check(0 <= index < n and limited in (0, 1), "Invalid IK link")
                 if limited:
                     r.floats(6)
@@ -231,8 +232,11 @@ def read_morphs(r, vertex_count, material_count):
 class Model:
     def __init__(self, data):
         r = Reader(data)
-        check(r.read("4sf9B") == (b"PMX ", 2.0, 8, 1, 0, 4, 4, 4, 4, 4, 4),
-              "Expected PMX 2.0 UTF-8 with four-byte indices and no extra UVs")
+        header = r.read("4sf9B")
+        bone_size = header[8]
+        check(bone_size in (2, 4) and header == (b"PMX ", 2.0, 8, 1, 0, 4, 4, 4, bone_size, 4, 4),
+              "Expected PMX 2.0 UTF-8, 2/4-byte bone indices, other indices 4 bytes and no extra UVs")
+        r.bone_fmt = "h" if bone_size == 2 else "i"
         self.names = [r.text(), r.text()]
         self.end_names = r.pos
         r.text()
@@ -262,7 +266,8 @@ class Model:
             r.text()
             r.take(1)
             for _ in range(r.count()):
-                kind, index = r.read("Bi")
+                kind, = r.read("B")
+                index, = r.read("i" if kind else r.bone_fmt)
                 check(kind in (0, 1) and 0 <= index < len(self.morphs if kind else self.bones),
                       "Invalid display entry")
         self.bodies = [read_body(r, len(self.bones)) for _ in range(r.count(2000))]
