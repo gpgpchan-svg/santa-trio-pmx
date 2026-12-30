@@ -1,4 +1,4 @@
 interface:
   display_name: "트리오 공용 바디 01"
-  short_description: "공용 바디에 새 캐릭터의 머리와 옷을 맞추고 PMX 변형을 검수합니다"
+  short_description: "공용 바디에 머리와 의상을 맞추고 OpenCV로 PMX 전후 렌더를 비교합니다"
   default_prompt: "$trio-body-01로 지피 01에서 새 캐릭터 작업본을 만들고, 새 머리를 붙이기 전에 원화 네 방향과 눈매를 검수해 줘."

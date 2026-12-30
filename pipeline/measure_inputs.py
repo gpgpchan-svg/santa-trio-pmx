@@ -53,9 +53,13 @@ def verify_files():
                 im.verify()
             files[key] = digest
     require(len(files) == 24 and len(set(files.values())) == 24, "Expected 24 distinct images")
-    require(
-        set(files) == {p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.png")}, "Extra PNG"
-    )
+    # Guest references share this parent but have no entries in the trio manifest.
+    trio_pngs = {
+        p.relative_to(ROOT).as_posix()
+        for actor in ACTORS
+        for p in (ROOT / actor).rglob("*.png")
+    }
+    require(set(files) == trio_pngs, "Extra PNG in trio inputs")
     sums = (ROOT / "SHA256SUMS").read_text(encoding="utf-8").splitlines()
     require(
         len(sums) == 24 and set(sums) == {digest + "  " + k for k, digest in files.items()},
