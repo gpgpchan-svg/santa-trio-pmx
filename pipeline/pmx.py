@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 MODELS = {"GPT": "Gipi", "Gem": "Gemini", "Clo": "Claude"}
 ALIAS = "BarSpeechA"
+BROW_MORPHS = ["BrowSmile", "BrowFocus"]
 TOUCH_MASK = 1 << 14
 # Rows 2-4 of the first eight front columns share centres. Choose staggered
 # columns within each sector so that the three selectable centres are distinct.
@@ -200,7 +201,7 @@ def read_bones(r, positions=None):
     return names
 
 
-def read_morphs(r, vertex_count, material_count):
+def read_morphs(r, vertex_count, material_count, brows):
     names, groups = [], {}
     for _ in range(r.count(500)):
         name, english = r.text(), r.text()
@@ -208,13 +209,21 @@ def read_morphs(r, vertex_count, material_count):
         n = r.count()
         check(n and panel <= 4 and name not in names, f"Invalid or repeated morph {name}")
         names.append(name)
+        is_brow = name in BROW_MORPHS
+        if is_brow:
+            check(panel == kind == 1, f"Expected brow vertex morph in {name}")
+            seen = set()
         if kind == 0:
             check(name == english == ALIAS and panel == 3 and n == 1, "Unexpected group")
             groups[name] = r.read("if")
         elif kind == 1:
             active = False
             for _ in range(n):
-                check(r.read(r.vertex_fmt)[0] < vertex_count, f"Invalid vertex in {name}")
+                index, = r.read(r.vertex_fmt)
+                check(index < vertex_count, f"Invalid vertex in {name}")
+                if is_brow:
+                    check(index in brows and index not in seen, f"Invalid brow vertex in {name}")
+                    seen.add(index)
                 active |= any(r.floats(3))
             check(active, f"Empty vertex displacement in {name}")
         elif kind == 8:
@@ -253,6 +262,7 @@ class Model:
         for a, b, c in struct.iter_unpack("<3" + r.vertex_fmt, memoryview(data)[offset:r.pos]):
             check(max(a, b, c) < self.vertices and a != b and b != c and c != a,
                   "Invalid or repeated triangle index")
+        self.texture_offset = r.pos
         self.textures = [r.text() for _ in range(r.count(256))]
         check(len(self.textures) == len(set(self.textures)), "Repeated texture")
         for name in self.textures:
@@ -263,7 +273,15 @@ class Model:
         self.bones = read_bones(r, self.bone_positions)
         check(all(0 <= i < len(self.bones) for i in self.weights), "Invalid skin bone")
         self.morph_offset = r.pos
-        self.morphs = read_morphs(r, self.vertices, self.materials)
+        brows = set()
+        start = offset
+        for material, _, _, triangles in self.material_slots:
+            stop = start + triangles * 3 * vertex_size
+            if material == "Santa.Brow.Native":
+                indices = memoryview(data)[start:stop]
+                brows.update(i for i, in struct.iter_unpack("<" + r.vertex_fmt, indices))
+            start = stop
+        self.morphs = read_morphs(r, self.vertices, self.materials, brows)
         self.end_morphs = r.pos
         for _ in range(r.count(256)):
             r.text()
@@ -291,7 +309,10 @@ class Model:
         check(r.pos == len(data), "Unexpected trailing PMX content")
 
     def check_release(self, actor, *, current=False):
-        self._check_profile(actor, current, current and actor in MODELS.values())
+        body01 = current and actor in MODELS.values()
+        self._check_profile(actor, current, body01)
+        if body01:
+            check(self.morphs[-2:] == BROW_MORPHS, "Missing dialogue brow morphs")
 
     def check_body01(self, actor):
         """Validate a new Body 01 actor without changing the published cast."""
@@ -301,8 +322,8 @@ class Model:
         name = "Singularity " + actor
         check(self.names == [name, f"{actor} - Santa Body 01" if body01 else name], "Unexpected PMX model name")
         if body01:
-            check(self.morphs == ["困る", "眉上", "笑い", "まばたき", *"あいうえお", "にこり",
-                                  "BarSkirtFold", ALIAS, "照れ"], "Unexpected Body 01 morphs")
+            base = ["困る", "眉上", "笑い", "まばたき", *"あいうえお", "にこり", "BarSkirtFold", ALIAS, "照れ"]
+            check(self.morphs in (base, base + BROW_MORPHS), "Unexpected Body 01 morphs")
         else:
             check(len(self.morphs) == 16 and self.morphs[-1] == ALIAS, "Missing speech alias")
         check(len(self.bones) == (245 if current else 218)

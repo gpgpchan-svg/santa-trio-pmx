@@ -6,7 +6,7 @@ from shutil import copyfile
 from struct import pack
 
 from PIL import Image
-from pmx import Model, Reader, check, vertices
+from pmx import Model, Reader, check
 
 RAMP = "NeckLight.png"
 NECK = {"BarLapPillowCover:Yoke", "BarLapPillowSkin"}
@@ -24,13 +24,9 @@ def make_ramp():
 
 def relight(data):
     model = Model(data)
-    model.check_release("Gemini", current=True)
+    model.check_body01("Gemini")
     reader = Reader(data)
-    reader.pos = model.end_names
-    reader.text()
-    reader.text()
-    vertices(reader)
-    reader.take(4 * reader.count())
+    reader.pos = model.texture_offset
     offset = reader.pos
     names = [reader.text() for _ in range(reader.count())]
     if RAMP not in names:
@@ -68,7 +64,7 @@ def relight(data):
 def build(source, output):
     data = relight((source / "Gemini.pmx").read_bytes())
     actor = Model(data)
-    actor.check_release("Gemini", current=True)
+    actor.check_body01("Gemini")
     files = {"portrait.png", *actor.textures} - {RAMP}
     check(all((source / f).is_file() for f in files), "Missing source textures")
     output.mkdir(parents=True, exist_ok=False)
